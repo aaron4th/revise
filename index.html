@@ -1,0 +1,1495 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#4f46e5">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Révise">
+<title>Révise — Planificateur personnel</title>
+<style>
+:root{--bg:#f5f6fa;--panel:#fff;--ink:#1f2937;--muted:#667085;--line:#e5e7eb;--accent:#4f46e5;--accent-soft:#eef2ff;--red:#b42318;--amber:#b54708;--green:#067647}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:#fff;border-bottom:1px solid var(--line);padding:20px max(18px,calc((100% - 1120px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:22px;letter-spacing:-.5px}.brand span{color:var(--accent)}.sub{color:var(--muted);font-size:13px}
+main{max-width:1120px;margin:24px auto;padding:0 18px 50px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.tab,button,.filelabel{border:1px solid var(--line);border-radius:10px;padding:10px 13px;background:#fff;color:var(--ink);font:inherit;cursor:pointer}.tab.active,button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}button:hover,.filelabel:hover{filter:brightness(.98)}button.small{padding:6px 9px;font-size:13px}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}.span-12{grid-column:span 12}.span-8{grid-column:span 8}.span-7{grid-column:span 7}.span-6{grid-column:span 6}.span-5{grid-column:span 5}.span-4{grid-column:span 4}
+h1{font-size:26px;letter-spacing:-.6px;margin:0 0 4px}h2{font-size:17px;margin:0 0 12px}h3{font-size:15px;margin:0 0 8px}.muted{color:var(--muted)}.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{padding:13px;background:#f8fafc;border-radius:12px}.stat strong{display:block;font-size:24px}.stat span{font-size:12px;color:var(--muted)}
+label{display:block;font-size:13px;color:#475467;margin:0 0 5px}input,select,textarea{width:100%;padding:10px 11px;border:1px solid #d0d5dd;border-radius:9px;background:white;color:var(--ink);font:inherit}input[type=checkbox]{width:auto}textarea{min-height:78px;resize:vertical}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.fields .wide{grid-column:1/-1}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.notice{background:var(--accent-soft);border:1px solid #c7d2fe;padding:12px 14px;border-radius:12px;font-size:13px}.warn{background:#fffaeb;border-color:#fedf89}.list{display:flex;flex-direction:column;gap:9px}.item{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:12px}.itemmain{flex:1;min-width:0}.itemtitle{font-weight:650}.meta{font-size:12px;color:var(--muted);margin-top:3px}.pill{display:inline-block;border-radius:999px;background:#f2f4f7;padding:3px 8px;font-size:11px;margin:3px 4px 0 0}.pill.high{background:#fee4e2;color:var(--red)}.pill.mid{background:#fef0c7;color:var(--amber)}.pill.good{background:#dcfae6;color:var(--green)}.empty{padding:20px;text-align:center;color:var(--muted);border:1px dashed #d0d5dd;border-radius:12px}.hidden{display:none!important}.tasktime{font-variant-numeric:tabular-nums;color:var(--accent);font-weight:750;white-space:nowrap}.progress{height:8px;background:#eaecf0;border-radius:99px;overflow:hidden;margin-top:8px}.progress div{height:100%;background:var(--accent);width:0}.footer{font-size:12px;color:var(--muted);margin-top:20px}
+dialog{border:1px solid var(--line);border-radius:16px;padding:20px;max-width:560px;width:calc(100% - 32px);color:var(--ink)}dialog::backdrop{background:rgba(16,24,40,.45)}dialog h2{margin-bottom:14px}
+.weekgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}.wd{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px;min-height:120px;min-width:0}.wd.today{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}.wd.weekend{background:#fafbfc}.wd-head{font-weight:700;font-size:13px;margin-bottom:6px}.wd-head span{color:var(--muted);font-weight:500}.wk{font-size:11.5px;line-height:1.3;border-radius:7px;padding:4px 6px;margin-bottom:4px;overflow-wrap:anywhere;background:#f2f4f7}.wk b{font-variant-numeric:tabular-nums;display:block}.wk.exam{background:#fee4e2;color:var(--red)}.wk.ses{background:var(--accent-soft);color:#3730a3}.wk.done{background:#dcfae6;color:var(--green)}.wk.more{background:#fffaeb;color:var(--amber)}.item.ev{background:#f8fafc;border-style:dashed}.item.ev .tasktime{color:var(--muted)}.weeknav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.weeknav strong{margin:0 6px}.bars{display:flex;align-items:flex-end;gap:6px;height:150px}.bcol{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-width:0}.bcol i{display:block;width:100%;background:var(--accent);border-radius:5px 5px 0 0;min-height:2px}.bcol small{font-size:10px;color:var(--muted);line-height:14px;height:14px}.hbar{display:grid;grid-template-columns:minmax(90px,150px) 1fr minmax(90px,130px);gap:8px;align-items:center;font-size:13px;margin-bottom:8px}.hbar .track{height:10px;background:#eaecf0;border-radius:99px;overflow:hidden}.hbar .track div{height:100%;background:var(--accent)}details.card summary{cursor:pointer;font-weight:700;font-size:17px}.notice+.notice,.item+.notice,.meta+.item{margin-top:9px}button:disabled{opacity:.5;cursor:not-allowed}
+.item.active{border-color:var(--accent);background:var(--accent-soft)}.pill.blue{background:var(--accent-soft);color:#3730a3}.goalsel{font-size:11px;padding:3px 4px;margin-bottom:6px;border-radius:7px}.wd-head{display:flex;align-items:baseline;gap:4px}.wd-head .mini{margin-left:auto;padding:0 7px;font-size:15px;line-height:20px;border-radius:7px}.wk.trip{background:#f9fafb;border:1px dashed var(--line);color:var(--muted)}.checklist{max-height:290px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:6px 10px}.checklist h4{margin:10px 0 2px;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}.checklist label{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--ink);margin:0;padding:5px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.chips:empty{display:none}.chip{border:1px solid var(--line);background:#f8fafc;border-radius:999px;padding:4px 11px;font-size:12.5px}.notice.ok{background:#ecfdf3;border-color:#abefc6;color:#05603a}#cmdOut ul{margin:6px 0 0;padding-left:20px}code{background:#f2f4f7;border-radius:5px;padding:1px 5px;font-size:12.5px}.cmdhelp{max-height:62vh;overflow:auto}.cmdhelp table{width:100%;border-collapse:collapse;font-size:13.5px}.cmdhelp td{padding:8px;border-top:1px solid var(--line);vertical-align:top}.cmdhelp td:first-child{white-space:nowrap;width:1%}.cmdex{color:var(--accent);cursor:pointer;font-size:13px;text-decoration:underline dotted}#cmdbar input{font-size:15px}
+@media(max-width:1000px){.weekgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.weekgrid{grid-template-columns:1fr}.hbar{grid-template-columns:1fr}}
+@media(max-width:760px){.span-8,.span-7,.span-6,.span-5,.span-4{grid-column:span 12}.statrow{grid-template-columns:1fr 1fr 1fr}.fields{grid-template-columns:1fr}.fields .wide{grid-column:auto}header{padding:16px}.brand{font-size:20px}}
+.alerts{display:flex;flex-direction:column;gap:10px}.alerts:empty{display:none}.cmdclose{position:absolute;top:-2px;right:0;padding:2px 9px;border-radius:8px;font-size:14px;line-height:1.3;z-index:1}#cmdOut .notice{padding-right:44px}.wk.meal{background:#fff7ed;color:#9a3412}.wk.rest{background:#ecfdf3;border:1px dashed #abefc6;color:var(--green)}.wk.eve{background:#fffaeb;color:var(--amber)}.readiness{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)}.rstat{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--muted);margin-top:8px}.notice.warn .small{margin-left:6px}.notice .small{margin-left:6px}
+#timerBar{position:sticky;top:0;z-index:60;background:#1e1b4b;color:#fff;padding:10px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;box-shadow:0 4px 14px rgba(0,0,0,.18)}#timerBar.hidden{display:none}#timerBar .tb-main{display:flex;align-items:center;gap:14px;flex:1;min-width:240px}#timerBar .tb-time{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.5px}#timerBar .tb-info{display:flex;flex-direction:column;font-size:13px;gap:2px}#timerBar .tb-info span{opacity:.8}#timerBar .tb-bar{flex-basis:100%;order:3;height:4px;background:rgba(255,255,255,.2);border-radius:4px;overflow:hidden}#timerBar .tb-bar div{height:100%;background:#a5b4fc}#timerBar.over{background:#9a3412}#timerBar.over .tb-bar div{background:#fdba74}#timerBar.paused{background:#475467}#timerBar .tb-actions{display:flex;gap:8px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<div id="timerBar" class="hidden"></div>
+<header><div><div class="brand">Révise<span>.</span></div><div class="sub">Ton planificateur de révisions adaptatif</div></div><div class="sub" id="todayLabel"></div></header>
+<main>
+<div class="tabs">
+<button class="tab active" data-tab="dashboard">Aujourd'hui</button><button class="tab" data-tab="week">Semaine</button><button class="tab" data-tab="courses">Mes cours</button><button class="tab" data-tab="exams">Mes examens</button><button class="tab" data-tab="calendar">Agenda & import</button><button class="tab" data-tab="stats">Statistiques</button><button class="tab" data-tab="settings">Paramètres</button>
+</div>
+<datalist id="subjectList"></datalist>
+<div id="cmdbar" class="card" style="margin-bottom:18px;padding:12px 14px">
+<div style="display:flex;justify-content:space-between;align-items:center"><strong style="font-size:14px">Commandes</strong><button class="small" id="cmdFold" type="button" aria-expanded="true">Replier</button></div>
+<div id="cmdBody" style="margin-top:8px">
+<div style="display:flex;gap:8px"><input id="cmdInput" placeholder="Commande… tape « cmd » pour la liste (ex : révisé équilibres facile 40min)" autocomplete="off" spellcheck="false" aria-label="Barre de commandes"><button class="primary" id="cmdGo" type="button">Entrer</button></div>
+<div id="cmdSuggest" class="chips"></div>
+<div id="cmdOut" class="hidden" style="margin-top:10px;position:relative"></div>
+</div>
+</div>
+<section id="dashboard" class="page">
+<div style="margin-bottom:16px"><h1>Ton plan du jour</h1><div class="muted">Les séances sont proposées selon les échéances, la priorité et le temps disponible.</div></div>
+<div class="grid">
+<div class="card span-12"><div class="statrow"><div class="stat"><strong id="dueCount">0</strong><span>révisions à planifier</span></div><div class="stat"><strong id="minutesCount">0 min</strong><span>temps recommandé</span></div><div class="stat"><strong id="courseCount">0</strong><span>cours suivis</span></div></div></div>
+<div id="alertsBox" class="alerts span-12"></div>
+<div class="card span-7"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px"><h2 style="margin:0">Agenda et révisions du jour</h2><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><select id="todayGoal" title="Objectif de révision d'aujourd'hui" style="width:auto;font-size:13px;padding:6px 8px"></select><button class="small" onclick="openExtra()">+ Ajouter des révisions</button></div></div><div id="todayInfo" class="meta" style="margin:0 0 10px"></div><div id="todayTasks" class="list"></div></div>
+<div class="card span-5"><h2>Compte à rebours des examens</h2><div id="examBox" class="list"></div><hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><h3>Ajouter une révision rapide</h3><form id="quickReview" class="fields"><div class="wide"><label>Nom du chapitre</label><input name="title" required placeholder="Ex. Équilibres acido-basiques"></div><div><label>Matière</label><input list="subjectList" autocomplete="off" name="subject" required placeholder="Chimie générale"></div><div><label>Durée (min)</label><input name="duration" type="number" min="5" step="5" value="25"></div><div><label>Importance (1–5)</label><select name="importance"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option></select></div><div><label>Difficulté (1–5)</label><select name="difficulty"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option></select></div><div class="wide"><button class="primary" type="submit">Ajouter le cours</button></div></form></div>
+<div class="card span-12"><h2>Comment le planning est calculé</h2><div class="notice">Les révisions échues sont classées par priorité (importance, difficulté, retard, urgence de l'examen lié et son poids, chapitres jamais vus, points faibles, priorité de la matière) ; les chapitres d'un examen déjà passé sont « dormants » et ne sont plus planifiés. Elles sont placées dans les créneaux libres, y compris entre deux cours. Le planning évite tes cours, examens et blocs indisponibles, compte les trajets (et un retour à la maison quand la pause est longue), réserve tes repas, alterne les matières et insère des pauses. La veille d'un examen, la soirée est allégée ; le jour J, la révision reste possible mais légère. Dans « Mes examens », une fiche compare le temps nécessaire au temps disponible. L'objectif de révision se règle séparément pour la semaine et le week-end, et jour par jour dans l'onglet Semaine ; si les révisions échues ne suffisent pas à l'atteindre, le planning le complète avec des chapitres proposés en avance (désactivable dans les paramètres). Avec « Commencer », la révision est marquée en cours : elle reste dans ton agenda et n'est pas replanifiée tant que tu ne l'as pas terminée. Après chaque séance, ton retour fixe la prochaine date. Tu peux aussi tout piloter avec la barre de commandes en haut (tape « cmd »).</div></div>
+</div>
+</section>
+<section id="courses" class="page hidden">
+<div style="margin-bottom:16px"><h1>Mes cours</h1><div class="muted">Organise tes contenus par matière, chapitre et sous-partie.</div></div>
+<div class="grid"><div class="card span-5"><h2>Ajouter un chapitre</h2><form id="courseForm" class="fields">
+<div class="wide"><label>Matière</label><input list="subjectList" autocomplete="off" name="subject" required placeholder="Chimie générale"></div>
+<div class="wide"><label>Chapitre</label><input name="title" required placeholder="Équilibres chimiques"></div>
+<div class="wide"><label>Sous-partie (facultatif)</label><input name="subtopic" placeholder="Calculs de pH"></div>
+<div><label>Importance (1–5)</label><select name="importance"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option></select></div>
+<div><label>Difficulté (1–5)</label><select name="difficulty"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option></select></div>
+<div><label>Durée de révision (min)</label><input name="duration" type="number" min="5" step="5" value="25"></div>
+<div><label>Dernière étude</label><input name="lastStudied" type="date"></div>
+<div><label>Prochaine échéance</label><input name="nextReview" type="date"></div>
+<div><label>Examen lié</label><select name="exam" id="courseExamSelect"><option value="">Aucun examen lié</option></select></div>
+<div class="wide"><button class="primary" type="submit">Enregistrer le chapitre</button></div></form></div>
+<div class="card span-7"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h2>Bibliothèque</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="small" id="exportData">Exporter mes données</button><label class="filelabel" for="importData" style="padding:6px 9px;font-size:13px">Importer une sauvegarde</label><input id="importData" type="file" accept=".json,application/json" class="hidden"></div></div>
+<div class="fields filters"><div class="wide"><input id="fQ" type="search" placeholder="Rechercher un chapitre, une matière…"></div><div><select id="fSubject"></select></div><div><select id="fExam"></select></div><div><select id="fStatus"><option value="">Tous les statuts</option><option value="due">À réviser (échu)</option><option value="soon">À réviser sous 7 jours</option><option value="never">Jamais révisé</option><option value="hard">Difficiles (4–5)</option></select></div><div><select id="fSort"><option value="next">Tri : prochaine révision</option><option value="prio">Tri : priorité</option><option value="subject">Tri : matière A→Z</option><option value="diff">Tri : difficulté</option><option value="imp">Tri : importance</option></select></div></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px"><div class="meta" id="courseCount2"></div><button class="small" id="fReset">Réinitialiser les filtres</button></div>
+<div id="courseList" class="list"></div></div>
+<details class="card span-12" id="batchBox"><summary>Importer plusieurs chapitres d'un coup</summary>
+<p class="muted" style="font-size:13px">Une ligne par chapitre, au format <strong>Matière ; Chapitre ; Sous-partie ; Importance ; Difficulté ; Durée</strong>. Seuls la matière et le chapitre sont obligatoires ; les champs manquants prennent les valeurs par défaut ci-dessous. Si tu renseignes une matière par défaut, une ligne peut ne contenir que le nom du chapitre.</p>
+<div class="fields"><div class="wide"><label>Chapitres</label><textarea id="batchText" style="min-height:130px" placeholder="Chimie générale ; Équilibres chimiques ; Calculs de pH ; 5 ; 4 ; 30&#10;Chimie générale ; Thermochimie&#10;Pharmacologie ; Pharmacocinétique ; ; 4 ; 5 ; 40"></textarea></div>
+<div><label>Matière par défaut (facultatif)</label><input id="batchSubject" list="subjectList" autocomplete="off" placeholder="Chimie générale"></div><div><label>Examen lié</label><select id="batchExam"></select></div>
+<div><label>Importance par défaut (1–5)</label><input id="batchImp" type="number" min="1" max="5" value="4"></div><div><label>Difficulté par défaut (1–5)</label><input id="batchDiff" type="number" min="1" max="5" value="4"></div><div><label>Durée par défaut (min)</label><input id="batchDur" type="number" min="5" step="5" value="25"></div></div>
+<div id="batchPreview" style="margin-top:12px"></div><div class="actions"><button class="primary" id="batchGo" disabled>Ajouter ces chapitres</button></div></details><details class="card span-12" id="archiveBox"><summary id="archiveSummary">Chapitres archivés</summary><div id="archiveList" class="list" style="margin-top:12px"></div></details></div>
+</section>
+<section id="exams" class="page hidden">
+<div style="margin-bottom:16px"><h1>Mes examens</h1><div class="muted">Ajoute chaque examen avec sa date pour garder les échéances au même endroit.</div></div>
+<div class="grid">
+<div class="card span-5"><h2>Ajouter un examen</h2><form id="examForm" class="fields">
+<div class="wide"><label>Nom de l'examen</label><input name="title" required placeholder="Ex. Examen de pharmacologie"></div>
+<div class="wide"><label>Matière (facultatif)</label><input list="subjectList" autocomplete="off" name="subject" placeholder="Ex. Pharmacologie"></div>
+<div class="wide"><label>Date de l'examen</label><input name="date" type="date" required></div><div class="wide"><label>Poids de l'examen (facultatif, de 1 à 12 : crédits ou coefficient)</label><input name="weight" type="number" min="1" max="12" placeholder="Ex. 6"></div>
+<div class="wide"><label>Notes (facultatif)</label><textarea name="notes" placeholder="Local, matière à revoir, format…"></textarea></div>
+<div class="wide"><button class="primary" type="submit">Ajouter l'examen</button></div></form></div>
+<div class="card span-7"><h2>Examens enregistrés</h2><div id="examList" class="list"></div></div>
+</div>
+</section>
+<section id="calendar" class="page hidden">
+<div style="margin-bottom:16px"><h1>Agenda & import</h1><div class="muted">Importe ton horaire UCLouvain et ajoute les contraintes récurrentes.</div></div>
+<div class="grid">
+<div class="card span-6"><h2>Importer un calendrier (.ics)</h2><p class="muted">Choisis le fichier iCalendar exporté depuis Mon Horaire. Le fichier est lu dans ton navigateur et n'est pas envoyé à un serveur par cette version.</p><label class="filelabel" for="icsFile">Choisir un fichier .ics</label><input id="icsFile" type="file" accept=".ics,text/calendar" style="margin-top:10px"><div id="importStatus" class="meta">Aucun fichier importé pour le moment.</div><div class="actions"><button id="clearEvents" class="small">Effacer les événements importés</button></div><div class="notice warn" style="margin-top:14px">Le flux d'abonnement n'est pas synchronisé automatiquement dans cette première version. Réimporte un nouveau fichier si ton horaire change.</div></div>
+<div class="card span-6"><h2>Ajouter un bloc indisponible</h2><p class="muted">Ex. natation, travail, rendez-vous ou activité personnelle.</p><form id="eventForm" class="fields"><div class="wide"><label>Nom de l'événement</label><input name="title" required placeholder="Natation"></div><div><label>Date</label><input name="date" type="date" required></div><div><label>Début</label><input name="start" type="time" value="17:00" required></div><div><label>Fin</label><input name="end" type="time" value="18:30" required></div><div><label>Répéter chaque semaine</label><select name="repeat"><option value="no">Non</option><option value="yes">Oui</option></select></div><div class="wide"><button class="primary" type="submit">Ajouter à l'agenda</button></div></form></div>
+<div class="card span-12"><h2>Événements connus</h2><div id="eventList" class="list"></div></div>
+</div>
+</section>
+<section id="week" class="page hidden">
+<div style="margin-bottom:16px"><h1>Semaine</h1><div class="muted">Cours, examens et révisions réunis sur une même vue.</div></div>
+<div class="weeknav"><button class="small" onclick="shiftWeek(-7)">← Précédente</button><button class="small" onclick="thisWeek()">Cette semaine</button><button class="small" onclick="shiftWeek(7)">Suivante →</button><strong id="weekLabel"></strong><button class="small" style="margin-left:auto" onclick="exportPlanICS()">Exporter le planning (.ics)</button></div>
+<div id="weekGrid" class="weekgrid"></div>
+<p id="weekNote" class="muted" style="font-size:12px;margin-top:12px"></p>
+</section>
+<section id="stats" class="page hidden">
+<div style="margin-bottom:16px"><h1>Statistiques</h1><div class="muted">Calculées à partir des séances que tu valides avec « Révisé ».</div></div>
+<div id="statsBody" class="grid"></div>
+</section>
+<section id="settings" class="page hidden">
+<div style="margin-bottom:16px"><h1>Paramètres</h1><div class="muted">Définis ton rythme et les limites du planning automatique.</div></div>
+<div class="grid"><div class="card span-6"><h2>Rythme quotidien</h2><form id="settingsForm" class="fields">
+<div><label>Réveil</label><input name="wake" type="time" value="07:30"></div><div><label>Coucher</label><input name="sleep" type="time" value="23:30"></div>
+<div><label>Trajet aller vers la fac (min)</label><input name="travelTo" type="number" min="0" max="180" value="30"></div><div><label>Trajet retour de la fac (min)</label><input name="travelBack" type="number" min="0" max="180" value="30"></div><div><label>Pause entre les séances (min)</label><input name="break" type="number" min="0" max="60" value="10"></div>
+<div><label>Durée maximale d'une séance (min)</label><select name="session"><option>20</option><option selected>30</option><option>45</option><option>60</option></select></div><div><label>Objectif en semaine (lun.–ven.)</label><select name="daily"><option value="60">1 heure</option><option value="90">1 h 30</option><option value="120" selected>2 heures</option><option value="180">3 heures</option><option value="240">4 heures</option><option value="300">5 heures</option><option value="360">6 heures</option><option value="480">8 heures</option><option value="flex">Variable selon les disponibilités</option></select></div><div><label>Objectif le week-end (sam.–dim.)</label><select name="dailyWeekend"><option value="60">1 heure</option><option value="90">1 h 30</option><option value="120">2 heures</option><option value="180">3 heures</option><option value="240" selected>4 heures</option><option value="300">5 heures</option><option value="360">6 heures</option><option value="480">8 heures</option><option value="flex">Variable selon les disponibilités</option></select></div>
+<div><label>Début des révisions les jours sans cours</label><input name="studyStartFree" type="time" value="09:00"></div><div><label>Début des révisions les jours de cours</label><input name="studyStart" type="time" value="16:30"></div><div><label>Fin des révisions</label><input name="studyEnd" type="time" value="22:30"></div><div><label>Rentrer chez moi si la pause entre deux cours dure au moins (min, 0 = jamais)</label><input name="homeBreak" type="number" min="0" max="600" value="120"></div><div><label>Durée minimale d'un créneau utilisable sur place (min)</label><input name="minGap" type="number" min="15" max="180" value="40"></div><div class="wide"><label style="display:flex;gap:8px;align-items:flex-start;color:var(--ink);font-size:14px"><input type="checkbox" name="useGaps" style="margin-top:3px"> <span>Utiliser les pauses entre les cours pour réviser (sur place ou à la maison)</span></label></div><div><label>Déjeuner à</label><input name="lunchAt" type="time" value="12:30"></div><div><label>Durée du déjeuner (min)</label><input name="lunchDur" type="number" min="15" max="120" value="60"></div><div class="wide"><label style="display:flex;gap:8px;align-items:flex-start;color:var(--ink);font-size:14px"><input type="checkbox" name="lunchOn" style="margin-top:3px"> <span>Réserver un créneau pour déjeuner</span></label></div><div><label>Dîner à</label><input name="dinnerAt" type="time" value="19:00"></div><div><label>Durée du dîner (min)</label><input name="dinnerDur" type="number" min="15" max="120" value="60"></div><div class="wide"><label style="display:flex;gap:8px;align-items:flex-start;color:var(--ink);font-size:14px"><input type="checkbox" name="dinnerOn" style="margin-top:3px"> <span>Réserver un créneau pour dîner</span></label></div><div class="wide"><label style="display:flex;gap:8px;align-items:flex-start;color:var(--ink);font-size:14px"><input type="checkbox" name="breakSystem" style="margin-top:3px"> <span>Proposer des pauses détente et des récompenses quand j'ai bien travaillé</span></label></div><div><label>Pause planifiée après … min de travail d'affilée</label><input name="breakAfter" type="number" min="45" max="300" value="120"></div><div><label>Durée de cette pause (min)</label><input name="breakLen" type="number" min="10" max="90" value="25"></div><div class="wide"><label style="display:flex;gap:8px;align-items:flex-start;color:var(--ink);font-size:14px"><input type="checkbox" name="fillAhead" style="margin-top:3px"> <span>Compléter le planning avec des chapitres proposés en avance quand les révisions échues n'atteignent pas l'objectif du jour</span></label></div><div class="wide"><button class="primary" type="submit">Enregistrer les paramètres</button></div></form></div>
+<div class="card span-6"><h2>Dates d'examen</h2><div id="settingsExams" class="list"></div><div class="actions"><button class="small" onclick="switchTab('exams')">Gérer mes examens</button></div><p class="muted" style="font-size:13px;margin-top:14px">Le jeudi reste disponible par défaut : ajoute ta natation comme événement lorsque tu connais son horaire. L'application ne suppose pas que toute la journée est libre.</p><h3>Confidentialité et sauvegarde</h3><p class="muted" style="font-size:13px">Les données sont enregistrées dans le stockage local de ce navigateur. Utilise « Exporter mes données » (onglet Mes cours) pour créer une sauvegarde, et « Importer une sauvegarde » pour la restaurer sur un autre navigateur ou appareil. Elles ne se synchronisent pas automatiquement entre appareils dans cette version.</p><div class="actions"><button id="resetAll" class="small">Réinitialiser l'application</button></div></div><div class="card span-12"><h2>Priorité par matière</h2><p class="muted" style="font-size:13px">Une matière « Haute » ou « Max » remonte dans le planning ; « Faible » descend. La date de fin est facultative. Raccourci : la commande <code>focus chimie max jusqu'au 2/12</code>.</p><div id="subjectPrio" class="list"></div></div>
+<div class="card span-6"><h2>Mode blocus</h2><p class="muted" style="font-size:13px">Active le mode blocus : les retards sont remis à aujourd’hui, puis ne sont plus affichés ni comptés ; le planning suit seulement les examens. Rien n’est supprimé. Commandes : <code>blocus</code>, <code>blocus fin</code>.</p><button class="small" onclick="resetLateBtn()">Activer le mode blocus</button> <button class="small" onclick="state.settings.blocus=false;save()">Désactiver</button></div>
+<div class="card span-6"><h2>Pauses détente</h2><p class="muted" style="font-size:13px">Activités proposées quand tu as bien travaillé. Commande : <code>pause</code>, <code>détente</code>.</p><div id="detenteList" class="list"></div><form id="detenteForm" class="fields" style="margin-top:12px"><div><label>Activité</label><input name="name" placeholder="Ex. Lecture" required></div><div><label>Durée (min)</label><input name="min" type="number" min="5" max="180" value="20"></div><div class="wide"><button class="small primary" type="submit">Ajouter</button></div></form></div></div>
+</section>
+<div class="footer">Version 8 (chronomètre) · Prototype local · Les données restent dans ce navigateur. Pour une synchronisation téléphone/ordinateur, il faudra ensuite connecter un stockage partagé ou déployer une version en ligne.</div>
+</main>
+<dialog id="editDialog"><h2>Modifier le chapitre</h2><form id="editForm" class="fields">
+<input type="hidden" name="id">
+<div class="wide"><label>Matière</label><input list="subjectList" autocomplete="off" name="subject" required></div>
+<div class="wide"><label>Chapitre</label><input name="title" required></div>
+<div class="wide"><label>Sous-partie (facultatif)</label><input name="subtopic"></div>
+<div><label>Importance (1–5)</label><select name="importance"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+<div><label>Difficulté (1–5)</label><select name="difficulty"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+<div><label>Durée de révision (min)</label><input name="duration" type="number" min="5" step="5"></div>
+<div><label>Examen lié</label><select name="exam" id="editExamSelect"></select></div>
+<div><label>Dernière étude</label><input name="lastStudied" type="date"></div>
+<div><label>Prochaine révision</label><input name="nextReview" type="date" required></div>
+<div class="wide actions"><button class="primary" type="submit">Enregistrer</button><button type="button" id="editCancel">Annuler</button></div>
+</form></dialog>
+<dialog id="extraDialog"><h2>Ajouter des révisions</h2><form id="extraForm"><div style="margin-bottom:12px"><label>Jour</label><input name="date" type="date" required></div><label>Chapitres à réviser ce jour-là</label><div id="extraList" class="checklist"></div><p class="muted" style="font-size:12px">Ces séances s'ajoutent au plan du jour, même au-delà de ton objectif, et sont placées dans les créneaux libres.</p><div class="actions"><button class="primary" type="submit">Ajouter</button><button type="button" id="extraCancel">Annuler</button></div></form></dialog>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const todayISO=()=>{let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const plusDays=(date,n)=>{let d=new Date(date+'T12:00:00');d.setDate(d.getDate()+n);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const fmtDate=s=>s?new Date(s+'T12:00:00').toLocaleDateString('fr-BE',{day:'numeric',month:'short',year:'numeric'}):'Non défini';
+const minutes=t=>{if(!t)return 0;let [h,m]=t.split(':').map(Number);return h*60+m};
+const timeStr=n=>`${String(Math.floor(n/60)%24).padStart(2,'0')}:${String(n%60).padStart(2,'0')}`;
+const uid=()=>Math.random().toString(36).slice(2,10);
+const defaultState={courses:[],events:[],settings:{wake:'07:30',sleep:'23:30',travelTo:30,travelBack:30,break:10,session:30,daily:'120',dailyWeekend:'240',fillAhead:true,studyStart:'16:30',studyEnd:'22:30',studyStartFree:'09:00',homeBreak:120,useGaps:true,minGap:40,lunchOn:true,lunchAt:'12:30',lunchDur:60,dinnerOn:true,dinnerAt:'19:00',dinnerDur:60,breakSystem:true,breakAfter:120,breakLen:25},exams:[],importedCount:0};
+let state;try{state=JSON.parse(localStorage.getItem('revise-app-uclouvain-v2'))||structuredClone(defaultState)}catch(e){state=structuredClone(defaultState)}
+normalizeState();
+function save(){localStorage.setItem('revise-app-uclouvain-v2',JSON.stringify(state));render()}
+function escapeHTML(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function switchTab(name){$$('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));$$('.page').forEach(p=>p.classList.toggle('hidden',p.id!==name))}
+$$('.tab').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+/* ===== Priorités : examens passés, urgence, première lecture, points faibles ===== */
+let _weak=null,_weakN=-1;
+function weakOf(id){if(!_weak||_weakN!==state.history.length){_weak={};_weakN=state.history.length;for(const h of state.history){if(h.courseId&&h.grade===1)_weak[h.courseId]=(_weak[h.courseId]||0)+1}}return _weak[id]||0}
+function examDays(c){const ex=examOf(c);return ex?Math.round((new Date(ex.date+'T12:00:00')-new Date(todayISO()+'T12:00:00'))/86400000):null}
+function examDaysOn(c,date){const ex=examOf(c);return ex?Math.round((new Date(ex.date+'T12:00:00')-new Date(date+'T12:00:00'))/86400000):null}
+function isDormant(c){const d=examDays(c);return d!==null&&d<0}
+function dormantOn(c,date){const ex=examOf(c);return !!ex&&ex.date<date}
+function examWeightFactor(ex){const w=Number(ex&&ex.weight)||0;return w>0?0.8+Math.min(w,12)/12*0.6:1}
+function examUrgency(c){
+ const ex=examOf(c);if(!ex)return 0;const d=examDays(c);if(d<0)return 0;
+ const base=d>45?0:d>10?10*(45-d)/35:10+15*(10-d)/10;
+ return base*examWeightFactor(ex);
+}
+function scheduleNext(c,grade,date){
+ let base={1:1,2:3,3:7}[grade]||3;
+ const ex=examOf(c);
+ if(ex&&ex.date>=todayISO()){
+  const left=Math.round((new Date(ex.date+'T12:00:00')-new Date(date+'T12:00:00'))/86400000);
+  if(left<=1)return ex.date;
+  base=Math.min(base,Math.max(1,Math.floor((left-1)/2)));
+  let next=plusDays(date,base);const last=plusDays(ex.date,-1);
+  if(next>last)next=last;
+  return next;
+ }
+ return plusDays(date,base);
+}
+function score(c){
+ if(isDormant(c))return -50+(c.importance||3);
+ const due=c.nextReview||c.lastStudied||todayISO();
+ const overdue=state.settings.blocus?0:Math.max(0,Math.floor((new Date(todayISO())-new Date(due+'T12:00:00'))/86400000));
+ const d=examDays(c),unseen=!(c.lastStudied||c.reviewCount);
+ const first=unseen?(d!==null&&d<=30?8+(30-d)*0.25:2):0;
+ return (c.importance||3)*2+(c.difficulty||3)*1.5+Math.min(10,overdue*1.2)+examUrgency(c)+first+Math.min(6,weakOf(c.id)*2)+prioBoost(c);
+}
+function getReviewDate(c){return c.nextReview||(c.lastStudied?plusDays(c.lastStudied,1):todayISO())}
+/* ===== Planification par créneaux ===== */
+function dow(d){return (new Date(d+'T12:00:00').getDay()+6)%7}
+function mondayOf(d){return plusDays(d,-dow(d))}
+const DAYS_FR=['lun.','mar.','mer.','jeu.','ven.','sam.','dim.'];
+const dayDiff=(a,b)=>Math.round((new Date(a+'T12:00:00')-new Date(b+'T12:00:00'))/86400000);
+function examOf(c){return state.exams.find(x=>x.id===c.exam)||(c.exam==='chem'?state.exams.find(x=>x.id==='exam_chem'):null)||null}
+function evByDate(){const m={};for(const e of state.events){(m[e.date]=m[e.date]||[]).push(e)}return m}
+function evLabel(ev){return ev.start==='00:00'&&ev.end==='23:59'?'Journée':`${ev.start}–${ev.end}`}
+function minsDoneOn(date){return (state.history||[]).filter(h=>h.date===date).reduce((a,h)=>a+(h.minutes||0),0)}
+const fmtH=m=>m>=60?`${Math.floor(m/60)} h${m%60?' '+String(m%60).padStart(2,'0'):''}`:`${m} min`;
+const localDateOf=ms=>{const d=new Date(ms);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+
+/* Objectif de révision par jour : semaine / week-end, réglage ponctuel, jour d'examen et veille */
+const GOAL_OPTS=[['0','Repos'],['60','1 h'],['90','1 h 30'],['120','2 h'],['180','3 h'],['240','4 h'],['300','5 h'],['360','6 h'],['480','8 h'],['flex','Selon les dispos']];
+function dayMode(date){
+ const on=state.exams.filter(e=>e.date===date);if(on.length)return {type:'exam',exams:on};
+ const eve=state.exams.filter(e=>e.date===plusDays(date,1));if(eve.length)return {type:'eve',exams:eve};
+ return null;
+}
+function goalRaw(date){const o=(state.dayGoals||{})[date];if(o!==undefined&&o!==null&&o!=='')return String(o);return String(dow(date)>=5?state.settings.dailyWeekend:state.settings.daily)}
+function goalFor(date){
+ const o=(state.dayGoals||{})[date];
+ if(o!==undefined&&o!==null&&o!=='')return o==='flex'?Infinity:(Number(o)||0);
+ const m=dayMode(date);
+ const g=goalRaw(date);let v=g==='flex'?Infinity:(Number(g)||0);
+ if(m&&m.type==='exam')v=Math.min(v,120);
+ if(m&&m.type==='eve')v=Math.min(v,120);
+ return v;
+}
+function goalLabel(date){
+ const o=(state.dayGoals||{})[date],auto=(o===undefined||o===''),m=dayMode(date);
+ const v=goalFor(date);let t=v===Infinity?'à volonté':v===0?'repos':fmtH(v);
+ if(auto&&m&&m.type==='eve')t+=' · veille';if(auto&&m&&m.type==='exam')t+=' · jour d’examen';
+ return t;
+}
+function setDayGoal(date,v){state.dayGoals=state.dayGoals||{};if(v==='')delete state.dayGoals[date];else state.dayGoals[date]=v;save()}
+function goalOptionsHTML(date,prefix){const cur=(state.dayGoals||{})[date];return `<option value=""${cur===undefined?' selected':''}>${prefix}auto · ${goalLabel(date)}</option>`+GOAL_OPTS.map(([v,l])=>`<option value="${v}"${cur===v?' selected':''}>${l}</option>`).join('')}
+
+/* Durée d'une séance selon son type : première lecture plus longue, rappel rapide avant l'examen */
+function sessionDur(c,smax,dd){
+ if(c.isExo)return Number(c.duration)||45;
+ const base=Number(c.duration)||25,seen=!!(c.lastStudied||c.reviewCount);
+ if(!seen)return Math.max(10,Math.min(base,Math.round(smax*1.5)));
+ let d=Math.min(base,smax);
+ if(dd!==null&&dd>=0&&dd<=7)d=Math.max(10,Math.round(d*0.6/5)*5);
+ return Math.max(10,d);
+}
+const plannedMins=c=>sessionDur(c,Number(state.settings.session)||30,examDays(c));
+
+/* Trajets : avant le premier cours, après le dernier, et pendant les longues pauses (retour à la maison) */
+function dayTravel(evs){
+ const cls=evs.filter(e=>e.source==='ics'&&!(e.start==='00:00'&&e.end==='23:59')&&minutes(e.end)>minutes(e.start)).map(e=>[minutes(e.start),minutes(e.end)]).sort((a,b)=>a[0]-b[0]);
+ if(!cls.length)return null;
+ const s=state.settings,to=Number(s.travelTo)||0,back=Number(s.travelBack)||0,home=Number(s.homeBreak)||0;
+ const merged=[];for(const c of cls){const l=merged[merged.length-1];if(l&&c[0]<=l[1])l[1]=Math.max(l[1],c[1]);else merged.push(c.slice())}
+ const trips=[],gaps=[];
+ if(to>0)trips.push({kind:'to',a:merged[0][0]-to,b:merged[0][0]});
+ for(let i=0;i<merged.length-1;i++){
+  const A=merged[i][1],B=merged[i+1][0],g=B-A;if(g<=0)continue;
+  if(home>0&&g>=home&&(g-to-back)>=30){
+   if(back>0)trips.push({kind:'back',a:A,b:A+back});
+   if(to>0)trips.push({kind:'to',a:B-to,b:B});
+   gaps.push({start:A+back,end:B-to,place:'home'});
+  }else gaps.push({start:A,end:B,place:'campus'});
+ }
+ const last=merged[merged.length-1][1];
+ if(back>0)trips.push({kind:'back',a:last,b:last+back});
+ return {trips,gaps,first:merged[0][0],last};
+}
+const tripLabel=t=>t.kind==='to'?'Trajet aller vers la fac':'Trajet retour de la fac';
+
+/* Repas : créneau idéal, déplacé si besoin autour des cours, réduit à 30 min en dernier recours */
+function mealSlots(busy){
+ const s=state.settings,out=[],taken=busy.slice();
+ const defs=[['lunch','Déjeuner',s.lunchOn,s.lunchAt||'12:30',Number(s.lunchDur)||60,[11*60+30,14*60+30]],['dinner','Dîner',s.dinnerOn,s.dinnerAt||'19:00',Number(s.dinnerDur)||60,[18*60,21*60]]];
+ for(const [id,label,on,at,dur,[w0,w1]] of defs){
+  if(!on)continue;
+  const ideal=minutes(at);
+  for(const d of [dur,Math.min(dur,30)]){
+   let best=null;
+   for(let st=w0;st+d<=w1;st+=5){
+    if(taken.some(([a,b])=>st<b&&st+d>a))continue;
+    const dist=Math.abs(st-ideal);if(!best||dist<best[1])best=[st,dist];
+   }
+   if(best){out.push({id,label,start:best[0],end:best[0]+d});taken.push([best[0],best[0]+d]);break}
+  }
+ }
+ return out;
+}
+
+/* Tout ce que le planificateur sait d'une journée : fenêtres libres, repas, trajets */
+function dayPlanInfo(date,evs,nowMin){
+ const s=state.settings,t=dayTravel(evs),mode=dayMode(date);
+ const fixed=[];
+ evs.filter(e=>minutes(e.end)>minutes(e.start)).forEach(e=>fixed.push([minutes(e.start),minutes(e.end)]));
+ if(t)t.trips.forEach(x=>fixed.push([x.a,x.b]));
+ fixed.sort((a,b)=>a[0]-b[0]);
+ const meals=mealSlots(fixed);
+ const busy=fixed.concat(meals.map(m=>[m.start,m.end])).sort((a,b)=>a[0]-b[0]);
+ const ws=t?minutes(s.studyStart||'16:30'):minutes(s.studyStartFree||'09:00');
+ let we=minutes(s.studyEnd||'22:30');
+ if(mode&&mode.type==='eve')we=Math.min(we,21*60+30);
+ const wins=[];
+ {
+  wins.push({s:ws,e:we,place:'home'});
+  if(t&&s.useGaps!==false){const minGap=Number(s.minGap)||40;t.gaps.forEach(g=>{const need=g.place==='home'?30:minGap;if(g.end-g.start>=need)wins.push({s:g.start,e:g.end,place:g.place})})}
+ }
+ const raw=[];
+ for(const w of wins){
+  let cur=w.s;if(nowMin!=null)cur=Math.max(cur,Math.ceil(nowMin/5)*5);
+  for(const [a,b] of busy){if(cur>=w.e)break;if(b<=cur)continue;if(a>cur)raw.push({s:cur,e:Math.min(a,w.e),place:w.place});cur=Math.max(cur,b)}
+  if(cur<w.e)raw.push({s:cur,e:w.e,place:w.place});
+ }
+ raw.sort((a,b)=>a.s-b.s);
+ const gaps=[];for(const g of raw){const l=gaps[gaps.length-1];if(l&&g.s<l.e)l.e=Math.max(l.e,g.e);else gaps.push({...g})}
+ return {gaps:gaps.filter(g=>g.e-g.s>=10),meals,trips:t,mode};
+}
+
+/* Révision en cours (bouton « Commencer ») */
+function activeMs(a){return Math.max(0,(a.paused||Date.now())-a.startedAt-(a.pausedTotal||0))}
+function activeInfo(){
+ const a=state.active;if(!a)return null;
+ const c=state.courses.find(x=>x.id===a.courseId);if(!c)return null;
+ const sd=new Date(a.startedAt),sameDay=localDateOf(a.startedAt)===todayISO(),now=new Date(),nowMin=now.getHours()*60+now.getMinutes();
+ const startMin=sameDay?sd.getHours()*60+sd.getMinutes():nowMin;
+ const planned=plannedMins(c)+(Number(a.extra)||0),ms=activeMs(a);
+ return {course:c,startMin,endMin:Math.max(nowMin,startMin+planned),elapsed:Math.max(0,Math.floor(ms/60000)),ms,paused:!!a.paused,sameDay,planned,startedAt:a.startedAt};
+}
+function startCourse(id){
+ if(state.active&&state.active.courseId!==id){alert('Une révision est déjà en cours. Termine-la ou annule-la d’abord.');return}
+ state.active={courseId:id,startedAt:Date.now(),pausedTotal:0,paused:null,extra:0,alerted:false};timerPrime();save();
+}
+function cancelActive(){state.active=null;save()}
+
+/* Pauses détente */
+function pickActivity(target,seed,mode){
+ const list=(state.detente||[]).filter(a=>a&&a.name);
+ if(!list.length)return {name:'Pause',min:target};
+ let pool=mode==='short'?list.filter(a=>a.min<=10):mode==='reward'?list.filter(a=>a.min>=30):list.filter(a=>a.min>=15&&a.min<=35);
+ if(!pool.length)pool=list.slice().sort((a,b)=>Math.abs(a.min-target)-Math.abs(b.min-target)).slice(0,3);
+ let h=0;for(const ch of String(seed))h=(h*31+ch.charCodeAt(0))>>>0;
+ return pool[h%pool.length];
+}
+function pauseInfo(){
+ const p=state.pauseActive;if(!p)return null;
+ const now=new Date(),nowMin=now.getHours()*60+now.getMinutes(),sd=new Date(p.start),same=localDateOf(p.start)===todayISO();
+ const el=Math.floor((Date.now()-p.start)/60000);
+ return {...p,elapsed:el,left:Math.max(0,p.min-el),over:el>=p.min,startMin:same?sd.getHours()*60+sd.getMinutes():nowMin};
+}
+function doStartPause(min,name){state.pauseActive={start:Date.now(),min:Math.max(5,Number(min)||10),name:name||'Pause'}}
+function doEndPause(){
+ const p=state.pauseActive;if(!p)return;
+ const el=Math.max(1,Math.round((Date.now()-p.start)/60000));
+ state.pauses=state.pauses||[];state.pauses.push({id:uid(),date:localDateOf(p.start),at:Date.now(),min:Math.min(el,240),name:p.name});
+ state.pauseActive=null;
+}
+function startPause(min,name){if(state.pauseActive){alert('Une pause est déjà en cours.');return}doStartPause(min,name);save()}
+function endPause(){doEndPause();save()}
+let _adv=[];
+function startAdvice(i){const a=_adv[i];if(a&&a.act)startPause(a.act.min,a.act.name)}
+
+/* Alterner les matières : jamais trois séances de suite dans la même matière si une alternative proche existe */
+function interleave(list){
+ const out=[],rest=list.slice();
+ while(rest.length){
+  const l1=out[out.length-1],l2=out[out.length-2];let idx=0;
+  if(l1&&l2&&l1.subject===l2.subject&&rest[0].subject===l1.subject){
+   const alt=rest.findIndex(c=>c.subject!==l1.subject&&score(c)>=score(rest[0])-6);
+   if(alt>0)idx=alt;
+  }
+  out.push(rest.splice(idx,1)[0]);
+ }
+ return out;
+}
+function exoFor(d){
+ const out=[];
+ state.exams.forEach(ex=>{
+  const k=dayDiff(ex.date,d);
+  if(k>=2&&k<=14&&k%2===0&&!(state.exoDone||{})[d+':'+ex.id]&&state.courses.some(c=>c.exam===ex.id))
+   out.push({id:'exo:'+ex.id,isExo:true,subject:ex.subject||ex.title,title:'Exercices / anciens examens — '+ex.title,duration:45,exam:ex.id,importance:3,difficulty:3});
+ });
+ return out;
+}
+
+function planDay(date,evs,pending,nowMin,done,extras,ahead,exos){
+ const s=state.settings,goal=goalFor(date),smax=Number(s.session)||30,brk=Number(s.break)||0;
+ const brkAfter=Number(s.breakAfter)||120,pauseLen=Number(s.breakLen)||25;
+ const info=dayPlanInfo(date,evs,nowMin),gaps=info.gaps;
+ let total=done||0,pm=0;const placed=[],noSlot=[],beyond=[];
+ const place=(c,kind)=>{
+  const dd=c.isExo?null:examDaysOn(c,date),dur=sessionDur(c,smax,dd),seen=c.isExo||!!(c.lastStudied||c.reviewCount);
+  for(const g of gaps){
+   const wantPause=s.breakSystem!==false&&(g.run||0)>=brkAfter,room=g.e-g.s;
+   if(room<dur)continue;
+   const pl=Math.min(pauseLen,room-dur);
+   if(wantPause&&pl>=10){
+    placed.push({course:null,kind:'pause',start:g.s,end:g.s+pl,dur:pl,activity:pickActivity(pl,date+':'+g.s,'long')});
+    g.s+=pl;g.run=0;
+   }
+   placed.push({course:c,start:g.s,end:g.s+dur,dur,kind,place:g.place,first:!seen,quick:seen&&!c.isExo&&dd!==null&&dd>=0&&dd<=7});
+   g.s+=dur+brk;g.run=(g.run||0)+dur;total+=dur;pm+=dur;return true;
+  }
+  return false;
+ };
+ for(const c of extras||[]){if(!place(c,'extra'))noSlot.push(c)}
+ for(const c of interleave(pending)){if(total>=goal){beyond.push(c);continue}if(!place(c,'due'))noSlot.push(c)}
+ if(s.fillAhead&&isFinite(goal)){for(const c of ahead||[]){if(total>=goal)break;place(c,'ahead')}}
+ for(const c of exos||[]){if(total>=goal)break;place(c,'exo')}
+ placed.sort((a,b)=>a.start-b.start);
+ return {placed,noSlot,beyond,placedMin:pm,meals:info.meals,trips:info.trips,mode:info.mode};
+}
+function planRange(n){
+ const today=todayISO(),evm=evByDate(),now=new Date(),nowMin=now.getHours()*60+now.getMinutes();
+ const act=activeInfo(),actId=act?act.course.id:null,pz=pauseInfo();
+ let pending=state.courses.filter(c=>getReviewDate(c)<=today&&c.id!==actId);
+ const consumed=new Set(actId?[actId]:[]),plans={};
+ for(let i=0;i<n;i++){
+  const d=plusDays(today,i);
+  if(i>0)state.courses.forEach(c=>{if(getReviewDate(c)===d&&!consumed.has(c.id))pending.push(c)});
+  pending=pending.filter(c=>!dormantOn(c,d));
+  pending.sort((a,b)=>score(b)-score(a));
+  const extraList=(state.extra||[]).filter(x=>x.date===d).map(x=>state.courses.find(c=>c.id===x.courseId)).filter(c=>c&&!(i===0&&c.id===actId));
+  const exIds=new Set(extraList.map(c=>c.id));
+  const dayEvs=(evm[d]||[]).slice();
+  if(i===0&&act){const a=Math.min(act.startMin,1439),b=Math.min(act.endMin,1439);dayEvs.push({title:'En cours',start:timeStr(a),end:timeStr(b),source:'active'})}
+  if(i===0&&pz){const a=Math.min(pz.startMin,1439),b=Math.min(Math.max(pz.startMin+pz.min,nowMin),1439);dayEvs.push({title:'Pause',start:timeStr(a),end:timeStr(b),source:'pause'})}
+  const ahead=state.settings.fillAhead?state.courses.filter(c=>getReviewDate(c)>d&&!consumed.has(c.id)&&!exIds.has(c.id)&&!dormantOn(c,d)).sort((a,b)=>score(b)-score(a)):[];
+  const p=planDay(d,dayEvs,pending.filter(c=>!exIds.has(c.id)),i===0?nowMin:null,i===0?minsDoneOn(today):0,extraList,ahead,exoFor(d));
+  plans[d]=p;
+  p.placed.forEach(x=>{if(x.course&&!x.course.isExo)consumed.add(x.course.id)});
+  pending=pending.filter(c=>!consumed.has(c.id));
+ }
+ return plans;
+}
+
+/* ===== Faisabilité par examen : temps nécessaire contre temps disponible ===== */
+function neededMinutes(ex){
+ const sm=Number(state.settings.session)||30,cs=state.courses.filter(c=>c.exam===ex.id);
+ let need=0;
+ for(const c of cs){
+  const base=Number(c.duration)||25,unseen=!(c.lastStudied||c.reviewCount),remaining=Math.max(0,3-(c.reviewCount||0));
+  if(remaining>0)need+=(unseen?Math.min(base,Math.round(sm*1.5)):Math.min(base,sm))+(remaining-1)*Math.min(base,sm);
+ }
+ if(cs.length){const k=Math.max(0,dayDiff(ex.date,todayISO()));need+=45*Math.min(4,Math.floor(Math.min(k,14)/2))}
+ return Math.round(need);
+}
+function examReadiness(ex){
+ const today=todayISO(),days=dayDiff(ex.date,today);
+ const cs=state.courses.filter(c=>c.exam===ex.id),seen=cs.filter(c=>c.lastStudied||c.reviewCount).length;
+ const ups=state.exams.filter(e=>e.date>=today&&e.date<=ex.date);
+ const needOwn=neededMinutes(ex),needCum=ups.reduce((t,e)=>t+neededMinutes(e),0);
+ const evm=evByDate(),now=new Date(),nowMin=now.getHours()*60+now.getMinutes();
+ let atGoal=0,max=0;
+ for(let i=0;i<days&&i<200;i++){
+  const d=plusDays(today,i),info=dayPlanInfo(d,evm[d]||[],i===0?nowMin:null);
+  const free=info.gaps.reduce((t,g)=>t+g.e-g.s,0)*0.85,g=goalFor(d),room=isFinite(g)?Math.max(0,g-(i===0?minsDoneOn(d):0)):free;
+  max+=free;atGoal+=Math.min(free,room);
+ }
+ atGoal=Math.round(atGoal);max=Math.round(max);
+ let status='ok';if(cs.length){if(needCum>atGoal*0.9)status=needCum<=max*0.9?'warn':'bad'}
+ const deficit=Math.max(0,needCum-atGoal),perDay=days>0?Math.ceil(deficit/days/5)*5:0;
+ return {days,total:cs.length,seen,needOwn,needCum,atGoal,max,status,deficit,perDay,shared:ups.length>1};
+}
+function readinessHTML(ex,r){
+ if(!r.total)return '<div class="readiness"><div class="meta">Aucun chapitre lié à cet examen : lie-les avec le bouton Modifier d’un chapitre, ou avec la commande <code>modifie &lt;chapitre&gt; examen &lt;nom&gt;</code>.</div></div>';
+ const pct=Math.round(r.seen/r.total*100);
+ const cls={ok:'good',warn:'mid',bad:'high'}[r.status];
+ const msg=r.status==='ok'?'Dans les temps à ton rythme actuel.':r.status==='warn'?`Il manque environ ${fmtH(r.deficit)} à ton rythme actuel : ajoute ~${r.perDay} min par jour (ou relève l’objectif du week-end).`:`Charge trop élevée : même en utilisant tout ton temps libre, il manque environ ${fmtH(Math.max(0,r.needCum-r.max))}. Mets une matière en focus ou réduis les chapitres liés.`;
+ return `<div class="readiness"><div style="display:flex;justify-content:space-between;gap:8px;font-size:13px"><span><b>${r.seen}/${r.total}</b> chapitres déjà vus</span><span class="pill ${cls}">${r.status==='ok'?'Dans les temps':r.status==='warn'?'Un peu juste':'Trop chargé'}</span></div><div class="progress"><div style="width:${pct}%"></div></div><div class="rstat"><span>Temps nécessaire : ≈ ${fmtH(r.needOwn)}${r.shared?' (≈ '+fmtH(r.needCum)+' avec les examens plus proches)':''}</span><span>À ton rythme : ≈ ${fmtH(r.atGoal)}</span><span>Maximum possible : ≈ ${fmtH(r.max)}</span></div><div class="meta" style="margin-top:6px">${esc(msg)}</div></div>`;
+}
+
+/* ===== Conseils de pause, récompenses, examens, chapitres dormants ===== */
+function breakAdvice(){
+ const s=state.settings;if(s.breakSystem===false)return [];
+ const today=todayISO(),now=Date.now(),out=[];
+ const hs=state.history.filter(h=>h.date===today&&h.at).sort((a,b)=>a.at-b.at);
+ const lastPause=(state.pauses||[]).filter(p=>p.date===today).sort((a,b)=>a.at-b.at).pop();
+ let block=[];
+ for(const h of hs){const prev=block[block.length-1];if(prev&&(h.at-prev.at)>((h.minutes||0)+25)*60000)block=[];block.push(h)}
+ if(lastPause&&block.length&&lastPause.at>block[block.length-1].at)block=[];
+ const last=block[block.length-1],since=last?(now-last.at)/60000:Infinity;
+ const doneToday=minsDoneOn(today),goal=goalFor(today),blockMin=block.reduce((t,h)=>t+(h.minutes||0),0);
+ const lastGr=hs.slice(-3),tired=lastGr.length===3&&lastGr.every(h=>h.grade===1);
+ const avg=hs.length?hs.reduce((t,h)=>t+(h.grade||2),0)/hs.length:2;
+ const nd=new Date(),nowMin=nd.getHours()*60+nd.getMinutes();
+ if(tired&&since<=60)out.push({kind:'tired',title:'Trois séances difficiles d’affilée',text:'Souffle un peu : une vraie pause, puis reprends avec un chapitre plus léger.',act:pickActivity(20,today+':t'+hs.length,'long')});
+ else if(isFinite(goal)&&goal>0&&doneToday>=goal&&avg>=2)out.push({kind:'reward',title:`Objectif du jour atteint (${fmtH(doneToday)} sur ${fmtH(goal)})`,text:'Bien joué : tu peux finir la soirée tranquille. Une idée pour te récompenser :',act:pickActivity(45,today+':r','reward')});
+ else if(block.length&&since<=45&&(blockMin>=90||block.length>=2))out.push({kind:'long',title:`${block.length} séances d’affilée (${fmtH(blockMin)})`,text:'C’est le moment d’une vraie pause. Une idée :',act:pickActivity(25,today+':l'+block.length,'long')});
+ else if(block.length&&since<=15)out.push({kind:'short',title:'Séance terminée',text:'Prends 5 à 10 minutes avant la suivante. Une idée :',act:pickActivity(8,today+':s'+hs.length,'short')});
+ const ws=mondayOf(today);let wg=0,wd=0,flex=false;
+ for(let i=0;i<7;i++){const d=plusDays(ws,i),g=goalFor(d);if(!isFinite(g))flex=true;else wg+=g;wd+=minsDoneOn(d)}
+ if(!flex&&wg>0&&wd>=wg*0.9)out.push({kind:'week',title:`Semaine solide : ${fmtH(wd)} sur ${fmtH(wg)} prévus`,text:'Tu as atteint 90 % de ton objectif de la semaine : offre-toi une demi-journée libre. Une idée :',act:pickActivity(90,ws+':w','reward')});
+ if(doneToday>0&&nowMin>minutes(s.studyEnd||'22:30'))out.push({kind:'late',title:'Il est tard',text:'Arrête-toi là : le sommeil fait partie de la révision.'});
+ return out;
+}
+function archiveDormant(){
+ const list=state.courses.filter(isDormant);if(!list.length)return;
+ if(!confirm(`Archiver ${list.length} chapitre(s) liés à des examens passés ? Ils restent récupérables dans « Chapitres archivés ».`))return;
+ list.forEach(c=>doArchive(c.id));save();
+}
+function snoozeDormant(){state.dormantSnooze=todayISO();save()}
+function renderAlerts(){
+ const el=$('#alertsBox');if(!el)return;
+ const today=todayISO(),items=[];
+ const pi=pauseInfo();
+ _adv=[];
+ if(pi)items.push(`<div class="notice ok"><b>Pause en cours</b> · ${esc(pi.name)} · ${pi.over?'temps écoulé, prêt à reprendre ?':'encore '+pi.left+' min'} <button class="small primary" onclick="endPause()">${pi.over?'Reprendre':'Terminer la pause'}</button></div>`);
+ else{
+  _adv=breakAdvice();
+  _adv.forEach((a,i)=>items.push(`<div class="notice ok"><b>${esc(a.title)}</b><div>${esc(a.text)}${a.act?` <b>${esc(a.act.name)}</b> (${a.act.min} min)`:''}</div>${a.act?`<div class="actions" style="margin-top:8px"><button class="small primary" onclick="startAdvice(${i})">Commencer la pause (${a.act.min} min)</button></div>`:''}</div>`));
+ }
+ const m=dayMode(today);
+ if(m&&m.type==='exam')items.push(`<div class="notice warn"><b>Jour d’examen</b> : ${m.exams.map(e=>esc(e.title)).join(', ')}. Révision légère possible (2 h maximum par défaut, modifiable avec l’objectif du jour) : relis seulement ce qui te rassure, sans nouveau contenu.</div>`);
+ if(m&&m.type==='eve')items.push(`<div class="notice warn"><b>Veille d’examen</b> : ${m.exams.map(e=>esc(e.title)).join(', ')}. Soirée allégée (2 h maximum, arrêt à 21 h 30), uniquement des rappels : pas de nouveau contenu, et couche-toi tôt.</div>`);
+ const dorm=state.courses.filter(isDormant);
+ if(dorm.length&&state.dormantSnooze!==today)items.push(`<div class="notice"><b>${dorm.length} chapitre(s) liés à un examen passé</b> ne sont plus planifiés. <button class="small" onclick="archiveDormant()">Les archiver</button><button class="small" onclick="snoozeDormant()">Les garder</button></div>`);
+ state.exams.filter(e=>e.date>=today&&dayDiff(e.date,today)<=28).sort((a,b)=>a.date.localeCompare(b.date)).forEach(e=>{
+  const r=examReadiness(e);if(!r.total||r.status==='ok')return;
+  items.push(`<div class="notice ${r.status==='bad'?'warn':''}"><b>${esc(e.title)}</b> (J-${r.days}) : ${r.status==='bad'?`charge trop élevée, il manque environ ${fmtH(Math.max(0,r.needCum-r.max))} même à fond.`:`il manque environ ${fmtH(r.deficit)} à ton rythme actuel (≈ ${r.perDay} min de plus par jour).`} <button class="small" onclick="switchTab('exams')">Voir le détail</button></div>`);
+ });
+ el.innerHTML=items.join('');
+}
+
+const namesList=arr=>{const n=arr.slice(0,4).map(c=>escapeHTML(c.title)).join(', ');return n+(arr.length>4?'…':'')};
+function renderDashboard(){
+ const today=todayISO();
+ const due=state.courses.filter(c=>getReviewDate(c)<=today&&!isDormant(c));
+ const plan=planRange(1)[today],done=minsDoneOn(today),act=activeInfo(),evs=evByDate()[today]||[];
+ $('#dueCount').textContent=due.length;$('#minutesCount').textContent=fmtH(plan.placedMin);$('#courseCount').textContent=state.courses.length;
+ $('#todayGoal').innerHTML=goalOptionsHTML(today,'Objectif : ');
+ $('#todayInfo').textContent=`Objectif du jour : ${goalLabel(today)} · déjà révisé : ${fmtH(done)} · planifié : ${fmtH(plan.placedMin)}`;
+ const rows=[];
+ evs.forEach(ev=>rows.push({t:minutes(ev.start),html:`<div class="item ev"><div class="tasktime">${escapeHTML(evLabel(ev))}</div><div class="itemmain"><div class="itemtitle">${escapeHTML(ev.title)}</div>${ev.location?`<div class="meta">${escapeHTML(ev.location)}</div>`:''}</div></div>`}));
+ const tr=dayTravel(evs);
+ if(tr)tr.trips.forEach(t=>rows.push({t:t.a,html:`<div class="item ev"><div class="tasktime">${timeStr(t.a)}–${timeStr(t.b)}</div><div class="itemmain"><div class="itemtitle">${tripLabel(t)}</div></div></div>`}));
+ plan.meals.forEach(m=>rows.push({t:m.start,html:`<div class="item ev"><div class="tasktime">${timeStr(m.start)}–${timeStr(m.end)}</div><div class="itemmain"><div class="itemtitle">${m.label}</div></div></div>`}));
+ const pi=pauseInfo();
+ if(pi)rows.push({t:pi.startMin,html:`<div class="item ev"><div class="tasktime">${timeStr(pi.startMin)}</div><div class="itemmain"><div class="itemtitle">Pause en cours · ${esc(pi.name)}</div></div></div>`});
+ if(act){const c=act.course;
+  rows.push({t:-1,rev:true,html:`<div class="item active"><div class="tasktime">${act.sameDay?timeStr(act.startMin):'En cours'}</div><div class="itemmain"><div class="itemtitle">${escapeHTML(c.subject)} · ${escapeHTML(c.title)}${c.subtopic?' — '+escapeHTML(c.subtopic):''}</div><div class="meta">${act.sameDay?'Commencée à '+timeStr(act.startMin):'Commencée le '+fmtDate(localDateOf(act.startedAt))} · ${act.elapsed} min écoulées (séance prévue : ${act.planned} min)</div><span class="pill blue">En cours</span></div><div style="display:flex;flex-direction:column;gap:6px"><button class="small primary" onclick="completeCourse('${c.id}')">Terminer · Révisé</button><button class="small" onclick="cancelActive()">Annuler</button></div></div>`});
+ }
+ plan.placed.forEach(x=>{
+  if(x.kind==='pause'){rows.push({t:x.start,html:`<div class="item ev"><div class="tasktime">${timeStr(x.start)}–${timeStr(x.end)}</div><div class="itemmain"><div class="itemtitle">Pause détente · ${escapeHTML(x.activity.name)}</div><div class="meta">${x.dur} min, pour garder la concentration</div></div></div>`});return}
+  const c=x.course;
+  if(c.isExo){
+   rows.push({t:x.start,rev:true,html:`<div class="item"><div class="tasktime">${timeStr(x.start)}–${timeStr(x.end)}</div><div class="itemmain"><div class="itemtitle">${escapeHTML(c.title)}</div><div class="meta">${x.dur} min · entraîne-toi sur d’anciens énoncés ou des exercices</div><span class="pill blue">Exercices</span></div><div style="display:flex;flex-direction:column;gap:6px"><button class="small primary" onclick="completeExo('${c.exam}','${today}')">Fait</button></div></div>`});return;
+  }
+  const ex=examOf(c),sc=score(c),rd=getReviewDate(c),over=dayDiff(today,rd);
+  const tag=x.kind==='extra'?'<span class="pill blue">Ajoutée par toi</span>':x.kind==='ahead'?`<span class="pill blue">En avance · échéance ${fmtDate(rd)}</span>`:'';
+  const pl=prioOf(c.subject),fp=pl==='normal'?'':`<span class="pill blue">${pl==='low'?'Priorité faible':'Focus '+PRIO_LEVELS[pl][0].toLowerCase()}</span>`;
+  const kind=x.first?'<span class="pill blue">Première lecture</span>':x.quick?'<span class="pill blue">Rappel rapide</span>':'';
+  const late=!state.settings.blocus&&x.kind==='due'&&over>0?`<span class="pill high">En retard de ${over} j</span>`:'';
+  const where=x.place==='campus'?'<span class="pill">Sur place</span>':'';
+  const btns=`<div style="display:flex;flex-direction:column;gap:6px"><button class="small"${act?' disabled title="Une révision est déjà en cours"':''} onclick="startCourse('${c.id}')">Commencer</button><button class="small primary" onclick="completeCourse('${c.id}')">Révisé</button>${x.kind==='extra'?`<button class="small" onclick="removeExtra('${today}','${c.id}')">Retirer</button>`:''}</div>`;
+  rows.push({t:x.start,rev:true,html:`<div class="item"><div class="tasktime">${timeStr(x.start)}–${timeStr(x.end)}</div><div class="itemmain"><div class="itemtitle">${escapeHTML(c.subject)} · ${escapeHTML(c.title)}${c.subtopic?' — '+escapeHTML(c.subtopic):''}</div><div class="meta">${x.dur} min · Importance ${c.importance}/5 · Difficulté ${c.difficulty}/5</div><span class="pill ${sc>28?'high':sc>18?'mid':'good'}">Priorité ${Math.round(sc)}</span>${kind}${late}${fp}${tag}${where}${ex&&ex.date>=today?`<span class="pill">${escapeHTML(ex.title)} · J-${dayDiff(ex.date,today)}</span>`:''}</div>${btns}</div>`});
+ });
+ rows.sort((a,b)=>a.t-b.t);
+ let html=rows.map(r=>r.html).join('');
+ if(plan.noSlot.length)html+=`<div class="notice warn">${plan.noSlot.length} révision(s) sans créneau libre aujourd'hui, reportée(s) à la suite du planning : ${namesList(plan.noSlot)}</div>`;
+ if(plan.beyond.length)html+=`<div class="notice">${plan.beyond.length} autre(s) révision(s) échue(s) au-delà de ton objectif du jour : ${namesList(plan.beyond)}. Augmente l’objectif du jour ou ajoute-les avec « + Ajouter des révisions ».</div>`;
+ if(!rows.length&&!due.length)html='<div class="empty">Aucune révision échue ni cours aujourd\'hui. Ajoute tes chapitres pour générer ton planning.</div>';
+ else if(!rows.some(r=>r.rev)&&!plan.noSlot.length&&!plan.beyond.length)html+='<div class="empty">Aucune révision à planifier pour le moment.</div>';
+ $('#todayTasks').innerHTML=html;
+ const ups=state.exams.filter(x=>x.date>=today).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,6);
+ if(!ups.length)$('#examBox').innerHTML=state.exams.length?'<div class="empty">Tous tes examens enregistrés sont passés.</div>':'<div class="empty">Aucun examen enregistré. Ajoute tes dates dans l’onglet « Mes examens ».</div>';
+ else $('#examBox').innerHTML=ups.map(ex=>{
+  const days=dayDiff(ex.date,today),r=examReadiness(ex),cls={ok:'good',warn:'mid',bad:'high'}[r.status];
+  return `<div class="item" style="display:block"><div style="display:flex;gap:10px;align-items:flex-start"><div class="itemmain"><div class="itemtitle">${escapeHTML(ex.title)}</div><div class="meta">${fmtDate(ex.date)}${ex.subject?' · '+escapeHTML(ex.subject):''}${r.total?` · ${r.seen}/${r.total} chapitres vus`:''}</div>${r.total?`<span class="pill ${cls}">${r.status==='ok'?'Dans les temps':r.status==='warn'?'Un peu juste':'Trop chargé'}</span>`:''}</div><strong class="tasktime">${days===0?'Aujourd\'hui':'J-'+days}</strong></div><div class="progress"><div style="width:${r.total?Math.round(r.seen/r.total*100):Math.max(0,Math.min(100,(1-days/40)*100))}%"></div></div></div>`;
+ }).join('');
+ renderAlerts();
+}
+function completeCourse(id){
+ let c=state.courses.find(x=>x.id===id);if(!c)return;
+ let answer=prompt('Comment s’est passée la révision ?\n1 = difficile · 2 = avec hésitation · 3 = facile','2');if(answer===null)return;
+ const grade=Math.max(1,Math.min(3,Number(answer)||2));
+ const act=activeInfo(),isActive=!!(act&&act.course.id===id);
+ const mins=isActive&&act.sameDay?Math.max(1,Math.min(240,act.elapsed)):plannedMins(c);
+ c.lastStudied=todayISO();c.lastGrade=grade;c.nextReview=scheduleNext(c,grade,todayISO());c.reviewCount=(c.reviewCount||0)+1;
+ state.history.push({id:uid(),date:todayISO(),courseId:c.id,subject:c.subject,title:c.title,minutes:mins,grade,at:Date.now()});
+ if(isActive)state.active=null;
+ state.extra=(state.extra||[]).filter(x=>!(x.courseId===id&&x.date<=todayISO()));
+ save();
+}
+function completeExo(examId,date){
+ const ex=state.exams.find(e=>e.id===examId);if(!ex)return;
+ state.exoDone=state.exoDone||{};state.exoDone[date+':'+examId]=true;
+ state.history.push({id:uid(),date:todayISO(),courseId:null,subject:ex.subject||ex.title,title:'Exercices — '+ex.title,minutes:45,grade:2,at:Date.now()});
+ save();
+}
+function removeExtra(date,courseId){state.extra=(state.extra||[]).filter(x=>!(x.date===date&&x.courseId===courseId));save()}
+function renderSettingsExams(){
+ const el=$('#settingsExams');if(!el)return;
+ const today=todayISO();
+ if(!state.exams.length){el.innerHTML='<div class="empty">Aucun examen enregistré. Ajoute-les dans « Mes examens ».</div>';return}
+ el.innerHTML=state.exams.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(ex=>{
+  const days=dayDiff(ex.date,today),cls=days<0?'':days<=14?'high':days<=30?'mid':'',txt=days<0?'Passé':days===0?'Aujourd’hui':'J-'+days;
+  return `<div class="item"${days<0?' style="opacity:.6"':''}><div class="itemmain"><div class="itemtitle">${escapeHTML(ex.title)}</div><div class="meta">${fmtDate(ex.date)}${ex.subject?' · '+escapeHTML(ex.subject):''}</div></div><span class="pill ${cls}">${txt}</span></div>`;
+ }).join('');
+}
+
+/* ===== Ajout manuel de révisions pour un jour ===== */
+function openExtra(date){
+ if(!state.courses.length){alert('Ajoute d’abord des chapitres dans « Mes cours ».');return}
+ const f=$('#extraForm');f.elements.date.min=todayISO();f.elements.date.value=date||todayISO();
+ renderExtraList();$('#extraDialog').showModal();
+}
+function renderExtraList(){
+ const date=$('#extraForm').elements.date.value||todayISO();
+ const already=new Set((state.extra||[]).filter(x=>x.date===date).map(x=>x.courseId));
+ const bySub={};state.courses.forEach(c=>{const k=c.subject||'—';(bySub[k]=bySub[k]||[]).push(c)});
+ $('#extraList').innerHTML=Object.keys(bySub).sort((a,b)=>a.localeCompare(b,'fr')).map(s=>`<h4>${escapeHTML(s)}</h4>`+bySub[s].sort((a,b)=>(a.title||'').localeCompare(b.title||'','fr')).map(c=>`<label><input type="checkbox" name="c" value="${c.id}"${already.has(c.id)?' disabled checked':''}> ${escapeHTML(c.title)}${c.subtopic?' — '+escapeHTML(c.subtopic):''} <span class="muted">· ${c.duration} min${getReviewDate(c)<=date?' · échu':''}${already.has(c.id)?' · déjà ajouté':''}</span></label>`).join('')).join('');
+}
+$('#extraForm').elements.date.onchange=renderExtraList;
+$('#extraForm').onsubmit=e=>{
+ e.preventDefault();const f=e.target,date=f.elements.date.value;
+ if(!date||date<todayISO()){alert('Choisis une date à partir d’aujourd’hui.');return}
+ const ids=[...f.querySelectorAll('input[name=c]:checked:not(:disabled)')].map(x=>x.value);
+ if(!ids.length){alert('Coche au moins un chapitre.');return}
+ state.extra=state.extra||[];ids.forEach(id=>state.extra.push({id:uid(),date,courseId:id}));
+ $('#extraDialog').close();save();
+};
+$('#extraCancel').onclick=()=>$('#extraDialog').close();
+$('#todayGoal').onchange=e=>setDayGoal(todayISO(),e.target.value);
+setInterval(()=>{const ae=document.activeElement;if(document.hidden||(ae&&/^(INPUT|SELECT|TEXTAREA)$/.test(ae.tagName)))return;renderDashboard()},60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)renderDashboard()});
+
+/* ===== Export du planning vers un agenda (.ics) ===== */
+function icsEsc(s){return String(s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n')}
+function icsStamp(date,min){return date.replace(/-/g,'')+'T'+String(Math.floor(min/60)).padStart(2,'0')+String(min%60).padStart(2,'0')+'00'}
+function buildPlanICS(days){
+ const today=todayISO(),plans=planRange(days),stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+ const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Revise//Planificateur//FR','CALSCALE:GREGORIAN','X-WR-CALNAME:Révisions'];
+ let n=0;
+ for(let i=0;i<days;i++){
+  const d=plusDays(today,i),p=plans[d];if(!p)continue;
+  p.placed.forEach((x,k)=>{
+   if(!x.course)return;
+   L.push('BEGIN:VEVENT','UID:revise-'+d+'-'+(x.course.id||k)+'@planificateur','DTSTAMP:'+stamp,'DTSTART:'+icsStamp(d,x.start),'DTEND:'+icsStamp(d,x.end),'SUMMARY:'+icsEsc((x.course.isExo?'':'Révision : '+x.course.subject+' · ')+x.course.title),'END:VEVENT');n++;
+  });
+ }
+ state.exams.filter(e=>e.date>=today).forEach(e=>L.push('BEGIN:VEVENT','UID:revise-exam-'+e.id+'@planificateur','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+e.date.replace(/-/g,''),'DTEND;VALUE=DATE:'+plusDays(e.date,1).replace(/-/g,''),'SUMMARY:'+icsEsc('Examen : '+e.title),'END:VEVENT'));
+ L.push('END:VCALENDAR');
+ return {text:L.join('\r\n'),count:n};
+}
+function exportPlanICS(){
+ const r=buildPlanICS(28),blob=new Blob([r.text],{type:'text/calendar;charset=utf-8'}),a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);a.download='revisions.ics';document.body.appendChild(a);a.click();
+ setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800);
+ return r.count;
+}
+function renderCourseExamOptions(){let sel=$('#courseExamSelect');if(!sel)return;let current=sel.value;sel.innerHTML='<option value="">Aucun examen lié</option>'+state.exams.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(ex=>`<option value="${escapeHTML(ex.id)}">${escapeHTML(ex.title)} — ${fmtDate(ex.date)}</option>`).join('');if([...sel.options].some(o=>o.value===current))sel.value=current}
+let courseFilter={q:'',subject:'',exam:'',status:'',sort:'next'};
+function renderCourseFilters(){
+ const subs=[...new Set(state.courses.map(c=>c.subject).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr'));
+ const sSel=$('#fSubject');sSel.innerHTML='<option value="">Toutes les matières</option>'+subs.map(s=>`<option value="${escapeHTML(s)}">${escapeHTML(s)}</option>`).join('');
+ if(subs.includes(courseFilter.subject))sSel.value=courseFilter.subject;else courseFilter.subject='';
+ const eSel=$('#fExam');eSel.innerHTML='<option value="">Tous les examens</option><option value="none">Sans examen lié</option>'+state.exams.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(ex=>`<option value="${escapeHTML(ex.id)}">${escapeHTML(ex.title)}</option>`).join('');
+ if([...eSel.options].some(o=>o.value===courseFilter.exam))eSel.value=courseFilter.exam;else courseFilter.exam='';
+}
+function renderBatchExam(){
+ const sel=$('#batchExam');if(!sel)return;const cur=sel.value;
+ sel.innerHTML='<option value="">Aucun examen lié</option>'+state.exams.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(ex=>`<option value="${escapeHTML(ex.id)}">${escapeHTML(ex.title)} — ${fmtDate(ex.date)}</option>`).join('');
+ if([...sel.options].some(o=>o.value===cur))sel.value=cur;
+}
+function renderCourses(){
+ renderCourseExamOptions();renderCourseFilters();renderBatchExam();
+ const el=$('#courseList'),cnt=$('#courseCount2');
+ if(!state.courses.length){cnt.textContent='';el.innerHTML='<div class="empty">Ton horaire UCLouvain est séparé de ta liste de révisions. Pour voir tes révisions ici, ajoute ton premier chapitre avec le formulaire, ou colle plusieurs chapitres d’un coup dans « Importer plusieurs chapitres » ; les cours de l’agenda ne sont pas automatiquement transformés en chapitres.</div>';return}
+ const today=todayISO(),f=courseFilter,q=f.q.trim().toLowerCase();
+ let list=state.courses.filter(c=>{
+  if(q&&!`${c.subject} ${c.title} ${c.subtopic||''}`.toLowerCase().includes(q))return false;
+  if(f.subject&&c.subject!==f.subject)return false;
+  const ex=examOf(c);
+  if(f.exam==='none'){if(ex)return false}else if(f.exam){if(!ex||ex.id!==f.exam)return false}
+  const rd=getReviewDate(c);
+  if(f.status==='due'&&rd>today)return false;
+  if(f.status==='soon'&&!(rd>today&&rd<=plusDays(today,7)))return false;
+  if(f.status==='never'&&(c.lastStudied||c.reviewCount))return false;
+  if(f.status==='hard'&&(c.difficulty||3)<4)return false;
+  return true;
+ });
+ const sorters={next:(a,b)=>getReviewDate(a).localeCompare(getReviewDate(b))||score(b)-score(a),prio:(a,b)=>score(b)-score(a),subject:(a,b)=>(a.subject||'').localeCompare(b.subject||'','fr')||(a.title||'').localeCompare(b.title||'','fr'),diff:(a,b)=>(b.difficulty||3)-(a.difficulty||3),imp:(a,b)=>(b.importance||3)-(a.importance||3)};
+ list.sort(sorters[f.sort]||sorters.next);
+ cnt.textContent=`${list.length} chapitre(s) affiché(s) sur ${state.courses.length}`;
+ if(!list.length){el.innerHTML='<div class="empty">Aucun chapitre ne correspond à ces filtres.</div>';return}
+ el.innerHTML=list.map(c=>{
+  const ex=examOf(c),rd=getReviewDate(c);
+  return `<div class="item"><div class="itemmain"><div class="itemtitle">${escapeHTML(c.subject)} · ${escapeHTML(c.title)}</div>${c.subtopic?`<div class="meta">${escapeHTML(c.subtopic)}</div>`:''}<div><span class="pill">Importance ${c.importance}/5</span><span class="pill">Difficulté ${c.difficulty}/5</span><span class="pill">${c.duration} min</span>${isDormant(c)?'<span class="pill">Dormant · examen passé</span>':rd<today&&!state.settings.blocus?'<span class="pill high">En retard '+dayDiff(today,rd)+' j</span>':rd===today?'<span class="pill mid">À réviser aujourd’hui</span>':''}</div><div class="meta">Prochaine révision : ${fmtDate(rd)}${ex?' · Examen : '+escapeHTML(ex.title):''}</div></div><button class="small" onclick="editCourse('${c.id}')">Modifier</button><button class="small" onclick="archiveCourse('${c.id}')">Archiver</button><button class="small" onclick="deleteCourse('${c.id}')">Supprimer</button></div>`;
+ }).join('');
+}
+function editCourse(id){
+ let c=state.courses.find(x=>x.id===id);if(!c)return;
+ let f=$('#editForm');
+ let sel=$('#editExamSelect');
+ sel.innerHTML='<option value="">Aucun examen lié</option>'+state.exams.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(ex=>`<option value="${escapeHTML(ex.id)}">${escapeHTML(ex.title)} — ${fmtDate(ex.date)}</option>`).join('');
+ f.elements.id.value=c.id;
+ f.elements.subject.value=c.subject||'';
+ f.elements.title.value=c.title||'';
+ f.elements.subtopic.value=c.subtopic||'';
+ f.elements.importance.value=String(c.importance||3);
+ f.elements.difficulty.value=String(c.difficulty||3);
+ f.elements.duration.value=c.duration||25;
+ f.elements.lastStudied.value=c.lastStudied||'';
+ f.elements.nextReview.value=getReviewDate(c);
+ let exId=c.exam==='chem'?'exam_chem':(c.exam||'');
+ sel.value=[...sel.options].some(o=>o.value===exId)?exId:'';
+ $('#editDialog').showModal();
+}
+$('#editForm').onsubmit=e=>{
+ e.preventDefault();
+ let f=new FormData(e.target),c=state.courses.find(x=>x.id===f.get('id'));
+ if(!c)return;
+ let subject=f.get('subject').trim(),title=f.get('title').trim();
+ if(!subject||!title){alert('La matière et le chapitre sont obligatoires.');return}
+ Object.assign(c,{subject,title,subtopic:f.get('subtopic').trim(),importance:Number(f.get('importance')),difficulty:Number(f.get('difficulty')),duration:Math.max(5,Number(f.get('duration'))||25),lastStudied:f.get('lastStudied')||'',nextReview:f.get('nextReview')||todayISO(),exam:f.get('exam')||''});
+ $('#editDialog').close();
+ save();
+};
+$('#editCancel').onclick=()=>$('#editDialog').close();
+function deleteCourse(id){if(confirm('Supprimer ce chapitre ?')){state.courses=state.courses.filter(c=>c.id!==id);save()}}
+$('#courseForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),c=Object.fromEntries(f.entries());c.id=uid();c.importance=Number(c.importance);c.difficulty=Number(c.difficulty);c.duration=Number(c.duration)||25;c.nextReview=c.nextReview|| (c.lastStudied?plusDays(c.lastStudied,1):todayISO());state.courses.push(c);e.target.reset();e.target.elements.duration.value=25;e.target.elements.importance.value=4;e.target.elements.difficulty.value=4;save();switchTab('courses')};
+$('#quickReview').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target);state.courses.push({id:uid(),subject:f.get('subject'),title:f.get('title'),subtopic:'',duration:Number(f.get('duration'))||25,importance:Number(f.get('importance')),difficulty:Number(f.get('difficulty')),lastStudied:'',nextReview:todayISO(),exam:f.get('subject').toLowerCase().includes('chimie')?'chem':'',reviewCount:0});e.target.reset();e.target.elements.duration.value=25;e.target.elements.importance.value=4;e.target.elements.difficulty.value=4;save()};
+function renderExams(){let el=$('#examList');if(!state.exams.length){el.innerHTML='<div class="empty">Aucun examen ajouté pour le moment.</div>';return}let today=todayISO();let sorted=state.exams.slice().sort((a,b)=>a.date.localeCompare(b.date));el.innerHTML=sorted.map(ex=>{let days=dayDiff(ex.date,today);const past=days<0;return `<div class="item" style="display:block"><div style="display:flex;gap:10px;align-items:flex-start"><div class="itemmain"><div class="itemtitle">${escapeHTML(ex.title)}</div><div class="meta">${fmtDate(ex.date)}${ex.subject?' · '+escapeHTML(ex.subject):''}${ex.weight?' · poids '+ex.weight:''}</div>${ex.notes?`<div class="meta">${escapeHTML(ex.notes)}</div>`:''}<span class="pill ${past?'':'high'}">${past?'Passé':days===0?'Aujourd’hui':`Dans ${days} jour(s)`}</span></div><button class="small" onclick="editExam('${ex.id}')">Modifier</button><button class="small" onclick="deleteExam('${ex.id}')">Supprimer</button></div>${past?'':readinessHTML(ex,examReadiness(ex))}</div>`}).join('')}
+function editExam(id){let ex=state.exams.find(x=>x.id===id);if(!ex)return;let title=prompt('Nom de l’examen',ex.title);if(title===null)return;if(!title.trim()){alert('Le nom ne peut pas être vide.');return}let date=prompt('Date de l’examen (AAAA-MM-JJ)',ex.date);if(date===null)return;if(!/^\d{4}-\d{2}-\d{2}$/.test(date)){alert('Utilise le format AAAA-MM-JJ.');return}let subject=prompt('Matière (facultatif)',ex.subject||'');if(subject===null)return;let wt=prompt('Poids de l’examen, de 1 à 12 (crédits ou coefficient ; vide = normal)',ex.weight||'');if(wt===null)return;let notes=prompt('Notes (facultatif)',ex.notes||'');if(notes===null)return;Object.assign(ex,{title:title.trim(),date,subject:subject.trim(),notes:notes.trim(),weight:Math.max(0,Math.min(12,Number(wt)||0))||undefined});save()}
+function deleteExam(id){if(confirm('Supprimer cet examen ?')){state.exams=state.exams.filter(x=>x.id!==id);save()}}
+$('#examForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target);state.exams.push({id:uid(),title:f.get('title').trim(),subject:f.get('subject').trim(),date:f.get('date'),notes:f.get('notes').trim(),weight:Math.max(0,Math.min(12,Number(f.get('weight'))||0))||undefined});e.target.reset();save();switchTab('exams')};
+function renderEvents(){let el=$('#eventList');if(!state.events.length){el.innerHTML='<div class="empty">Aucun événement enregistré dans cette version. Ouvre le nouvel onglet Agenda & import : ton horaire UCLouvain est préchargé dans ce fichier.</div>';return}let today=todayISO();let sorted=state.events.slice().sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start));let upcoming=sorted.filter(e=>e.date>=today);let past=sorted.filter(e=>e.date<today);let shown=upcoming.slice(0,100);el.innerHTML=shown.map(ev=>`<div class="item"><div class="itemmain"><div class="itemtitle">${escapeHTML(ev.title)}</div><div class="meta">${fmtDate(ev.date)} · ${escapeHTML(ev.start||'')}–${escapeHTML(ev.end||'')}${ev.location?' · '+escapeHTML(ev.location):''}${ev.source==='ics'?' · import iCalendar':''}</div></div><button class="small" onclick="deleteEvent('${ev.id}')">Retirer</button></div>`).join('')+(past.length?`<p class="muted" style="font-size:12px">${past.length} événement(s) passé(s) masqué(s).</p>`:'')}
+function deleteEvent(id){state.events=state.events.filter(e=>e.id!==id);save()}
+$('#eventForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),start=f.get('start'),end=f.get('end'),date=f.get('date');if(minutes(end)<=minutes(start)){alert('L’heure de fin doit être après l’heure de début.');return}let ev={id:uid(),title:f.get('title'),date,start,end,source:'manual'};state.events.push(ev);if(f.get('repeat')==='yes'){let d=new Date(date+'T12:00:00');for(let i=1;i<=12;i++){d.setDate(d.getDate()+7);state.events.push({...ev,id:uid(),date:`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`})}}e.target.reset();save()};
+function parseICS(text){
+ // Parse tolerant d'iCalendar : CRLF, LF, lignes repliées et paramètres DTSTART/DTEND.
+ text=String(text||'').replace(/^\uFEFF/,'').replace(/\r\n/g,'\n').replace(/\r/g,'\n');
+ text=text.replace(/\n[ \t]/g,'');
+ if(!/BEGIN:VCALENDAR/i.test(text)) throw new Error('Le fichier ne contient pas BEGIN:VCALENDAR.');
+ const blocks=text.split(/BEGIN:VEVENT/i).slice(1),out=[];
+ const unescapeICS=s=>String(s||'').replace(/\\n/gi,' ').replace(/\\,/g,',').replace(/\\;/g,';').replace(/\\\\/g,'\\').trim();
+ function getProp(body,key){
+   const re=new RegExp('^'+key+'(?:;[^:]*)?:(.*)$','im');
+   const m=body.match(re); return m?m[1].trim():'';
+ }
+ function parseDate(v){
+   const m=String(v||'').match(/^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})(\d{2})?(Z)?)?/i);
+   if(!m)return null;
+   let date=`${m[1]}-${m[2]}-${m[3]}`,time=m[4]?`${m[4]}:${m[5]}`:'';
+   if(m[7]&&time){
+     const d=new Date(Date.UTC(+m[1],+m[2]-1,+m[3],+m[4],+m[5],+(m[6]||0)));
+     const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Brussels',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(d);
+     const val=Object.fromEntries(parts.map(x=>[x.type,x.value]));
+     date=`${val.year}-${val.month}-${val.day}`;time=`${val.hour}:${val.minute}`;
+   }
+   return {date,time,allDay:!m[4]};
+ }
+ for(const block of blocks){
+   const body=block.split(/END:VEVENT/i)[0];
+   const rawStart=getProp(body,'DTSTART'),rawEnd=getProp(body,'DTEND');
+   if(!rawStart)continue;
+   const s=parseDate(rawStart),en=parseDate(rawEnd);if(!s)continue;
+   const title=unescapeICS(getProp(body,'SUMMARY'))||'Cours';
+   out.push({id:uid(),title,date:s.date,start:s.time||'00:00',end:en?.time||'23:59',source:'ics'});
+ }
+ return out;
+}
+$('#icsFile').onchange=async e=>{let file=e.target.files[0];if(!file)return;try{let txt=await file.text();let imported=parseICS(txt);if(!imported.length){$('#importStatus').textContent='Aucun événement reconnu dans ce fichier.';return}state.events=state.events.filter(x=>x.source!=='ics').concat(imported);state.importedCount=imported.length;save();$('#importStatus').textContent=`${imported.length} événements importés depuis « ${file.name} ».`; }catch(err){console.error('Erreur import iCalendar:',err);$('#importStatus').textContent='Erreur lors de la lecture : '+(err?.message||String(err))+' Vérifie que le fichier est bien un .ics.'}};
+$('#clearEvents').onclick=()=>{state.events=state.events.filter(e=>e.source!=='ics');state.importedCount=0;save();$('#importStatus').textContent='Événements importés effacés.'};
+const NUMKEYS=['travelTo','travelBack','break','session','minGap','homeBreak','lunchDur','dinnerDur','breakAfter','breakLen'];
+$('#settingsForm').onsubmit=e=>{e.preventDefault();const f=e.target,st=state.settings;for(const el of f.elements){if(!el.name)continue;if(el.type==='checkbox')st[el.name]=el.checked;else if(NUMKEYS.includes(el.name))st[el.name]=Math.max(0,Number(el.value)||0);else st[el.name]=el.value}save();alert('Paramètres enregistrés.')};
+function fillSettings(){let f=$('#settingsForm');for(let [k,v] of Object.entries(state.settings)){let el=f.elements[k];if(!el)continue;if(el.type==='checkbox')el.checked=!!v;else el.value=v}}
+$('#exportData').onclick=()=>{let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='revise-sauvegarde.json';a.click();URL.revokeObjectURL(url)};
+$('#resetAll').onclick=()=>{if(confirm('Effacer tous les cours, événements et paramètres de ce navigateur ?')){state=structuredClone(defaultState);normalizeState();save();fillSettings()}};
+/* ===== Normalisation, import de sauvegarde ===== */
+function normalizeState(){
+ if(!state||typeof state!=='object')state={};
+ if(!Array.isArray(state.courses))state.courses=[];
+ if(!Array.isArray(state.events))state.events=[];
+ if(!Array.isArray(state.exams))state.exams=structuredClone(defaultState.exams);
+ if(!Array.isArray(state.history))state.history=[];
+ const oldS=(state.settings&&typeof state.settings==='object')?state.settings:{};
+ state.settings=Object.assign({},defaultState.settings,oldS);
+ if(oldS.travelTo==null)state.settings.travelTo=Number(oldS.travel??30);
+ if(oldS.travelBack==null)state.settings.travelBack=Number(oldS.travel??30);
+ delete state.settings.travel;
+ if(!state.dayGoals||typeof state.dayGoals!=='object'||Array.isArray(state.dayGoals))state.dayGoals={};
+ if(!state.subjectPrio||typeof state.subjectPrio!=='object'||Array.isArray(state.subjectPrio))state.subjectPrio={};
+ if(!Array.isArray(state.archive))state.archive=[];
+ if(!Array.isArray(state.extra))state.extra=[];
+ state.extra=state.extra.filter(x=>x&&x.courseId&&x.date>=todayISO());
+ if(state.active&&!state.active.courseId)state.active=null;
+ if(!Array.isArray(state.detente))state.detente=[{id:uid(),name:'Marcher dehors',min:20},{id:uid(),name:'Étirements / respirer',min:10},{id:uid(),name:'Appeler un proche',min:15},{id:uid(),name:'Musique / série',min:30},{id:uid(),name:'Natation',min:60}];
+ if(!Array.isArray(state.pauses))state.pauses=[];
+ if(!state.exoDone||typeof state.exoDone!=='object'||Array.isArray(state.exoDone))state.exoDone={};
+ if(!state.pauseActive||typeof state.pauseActive!=='object'||!state.pauseActive.start)state.pauseActive=null;
+ state.courses.forEach(c=>{if(c.exam==='chem')c.exam='exam_chem'});
+}
+$('#importData').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{
+  const data=JSON.parse(await file.text());
+  if(!data||typeof data!=='object'||(!Array.isArray(data.courses)&&!Array.isArray(data.exams)&&!Array.isArray(data.events)))throw new Error('ce fichier ne ressemble pas à une sauvegarde Révise.');
+  const msg='Remplacer toutes les données actuelles par cette sauvegarde ?\n\n'+(data.courses||[]).length+' chapitres · '+(data.exams||[]).length+' examens · '+(data.events||[]).length+' événements';
+  if(!confirm(msg)){e.target.value='';return}
+  state=Object.assign(structuredClone(defaultState),data);normalizeState();save();fillSettings();alert('Sauvegarde importée.');
+ }catch(err){alert('Import impossible : '+(err.message||err))}
+ e.target.value='';
+};
+
+/* ===== Filtres de la bibliothèque ===== */
+$('#fQ').oninput=e=>{courseFilter.q=e.target.value;renderCourses()};
+$('#fSubject').onchange=e=>{courseFilter.subject=e.target.value;renderCourses()};
+$('#fExam').onchange=e=>{courseFilter.exam=e.target.value;renderCourses()};
+$('#fStatus').onchange=e=>{courseFilter.status=e.target.value;renderCourses()};
+$('#fSort').onchange=e=>{courseFilter.sort=e.target.value;renderCourses()};
+$('#fReset').onclick=()=>{courseFilter={q:'',subject:'',exam:'',status:'',sort:'next'};$('#fQ').value='';$('#fStatus').value='';$('#fSort').value='next';renderCourses()};
+
+/* ===== Import de plusieurs chapitres ===== */
+function parseBatch(){
+ const defSubject=$('#batchSubject').value.trim(),exam=$('#batchExam').value;
+ const num=(v,d,min,max)=>{if(v===undefined||String(v).trim()==='')return d;const n=Number(String(v).replace(',','.'));return Number.isFinite(n)&&n>=min&&n<=max?Math.round(n):d};
+ const dImp=num($('#batchImp').value,4,1,5),dDiff=num($('#batchDiff').value,4,1,5),dDur=num($('#batchDur').value,25,5,240);
+ const rows=[],errors=[];
+ $('#batchText').value.split('\n').forEach((raw,i)=>{
+  const line=raw.trim();if(!line)return;
+  const p=line.split(/\s*[;\t|]\s*/).map(x=>x.trim());
+  let subject,title,subtopic='',imp,diff,dur;
+  if(p.length===1){if(!defSubject){errors.push(i+1);return}subject=defSubject;title=p[0]}
+  else{[subject,title,subtopic='',imp,diff,dur]=p;subject=subject||defSubject}
+  if(!subject||!title){errors.push(i+1);return}
+  rows.push({id:uid(),subject,title,subtopic,importance:num(imp,dImp,1,5),difficulty:num(diff,dDiff,1,5),duration:num(dur,dDur,5,240),lastStudied:'',nextReview:todayISO(),exam,reviewCount:0});
+ });
+ return {rows,errors};
+}
+function renderBatchPreview(){
+ const {rows,errors}=parseBatch(),box=$('#batchPreview');
+ $('#batchGo').disabled=!rows.length;
+ if(!rows.length&&!errors.length){box.innerHTML='<div class="meta">Colle ta liste ci-dessus : l’aperçu s’affichera ici.</div>';return}
+ box.innerHTML=`<div class="meta"><strong>${rows.length}</strong> chapitre(s) reconnu(s)${errors.length?` · <span style="color:var(--red)">ligne(s) ignorée(s) : ${errors.join(', ')}</span>`:''}</div>`+rows.slice(0,6).map(r=>`<div class="meta">• ${escapeHTML(r.subject)} · ${escapeHTML(r.title)}${r.subtopic?' — '+escapeHTML(r.subtopic):''} (imp. ${r.importance}, diff. ${r.difficulty}, ${r.duration} min)</div>`).join('')+(rows.length>6?`<div class="meta">… et ${rows.length-6} autre(s)</div>`:'');
+}
+['batchText','batchSubject','batchExam','batchImp','batchDiff','batchDur'].forEach(id=>{$('#'+id).addEventListener('input',renderBatchPreview);$('#'+id).addEventListener('change',renderBatchPreview)});
+$('#batchGo').onclick=()=>{
+ const {rows}=parseBatch();if(!rows.length)return;
+ state.courses.push(...rows);$('#batchText').value='';save();renderBatchPreview();alert(rows.length+' chapitre(s) ajouté(s).');
+};
+
+/* ===== Vue semaine ===== */
+let weekAnchor=todayISO();
+function shiftWeek(n){weekAnchor=plusDays(weekAnchor,n);renderWeek()}
+function thisWeek(){weekAnchor=todayISO();renderWeek()}
+function renderWeek(){
+ const el=$('#weekGrid');if(!el)return;
+ const today=todayISO(),start=mondayOf(weekAnchor),days=[0,1,2,3,4,5,6].map(i=>plusDays(start,i));
+ $('#weekLabel').textContent=`Semaine du ${fmtDate(days[0])} au ${fmtDate(days[6])}`;
+ const diff=dayDiff(days[6],today)+1;
+ const plans=diff>0?planRange(Math.min(diff,150)):{};
+ const evm=evByDate(),act=activeInfo();
+ el.innerHTML=days.map((d,i)=>{
+  const rows=[];
+  state.exams.filter(x=>x.date===d).forEach(x=>rows.push({t:-2,html:`<div class="wk exam"><b>Examen</b>${escapeHTML(x.title)}</div>`}));
+  (state.history||[]).filter(x=>x.date===d).forEach(x=>rows.push({t:-1,html:`<div class="wk done"><b>✓ ${x.minutes} min</b>${escapeHTML(x.subject||'')} · ${escapeHTML(x.title||'')}</div>`}));
+  (state.pauses||[]).filter(x=>x.date===d).forEach(x=>rows.push({t:-1,html:`<div class="wk done"><b>☺ ${x.min} min</b>Pause · ${escapeHTML(x.name||'')}</div>`}));
+  (evm[d]||[]).forEach(ev=>rows.push({t:minutes(ev.start),html:`<div class="wk"><b>${escapeHTML(evLabel(ev))}</b>${escapeHTML(ev.title)}</div>`}));
+  const tr=dayTravel(evm[d]||[]);
+  if(tr)tr.trips.forEach(t=>rows.push({t:t.a,html:`<div class="wk trip"><b>${timeStr(t.a)}–${timeStr(t.b)}</b>${t.kind==='to'?'Trajet aller':'Trajet retour'}</div>`}));
+  if(d===today&&act)rows.push({t:act.startMin,html:`<div class="wk ses"><b>En cours depuis ${act.elapsed} min</b>${escapeHTML(act.course.subject)} · ${escapeHTML(act.course.title)}</div>`});
+  const p=plans[d];
+  if(p){
+   p.meals.forEach(m=>rows.push({t:m.start,html:`<div class="wk meal"><b>${timeStr(m.start)}–${timeStr(m.end)}</b>${m.label}</div>`}));
+   p.placed.forEach(x=>{
+    if(x.kind==='pause'){rows.push({t:x.start,html:`<div class="wk rest"><b>${timeStr(x.start)}–${timeStr(x.end)}</b>Pause · ${escapeHTML(x.activity.name)}</div>`});return}
+    const tags=(x.kind==='extra'?' · ajoutée':x.kind==='ahead'?' · en avance':'')+(x.first?' · 1ʳᵉ lecture':x.quick?' · rappel':'')+(x.place==='campus'?' · sur place':'');
+    const name=x.course.isExo?escapeHTML(x.course.title):escapeHTML(x.course.subject)+' · '+escapeHTML(x.course.title);
+    rows.push({t:x.start,html:`<div class="wk ses"><b>${timeStr(x.start)}–${timeStr(x.end)}${tags}</b>${name}</div>`});
+   });
+   if(p.noSlot.length)rows.push({t:9999,html:`<div class="wk more">+${p.noSlot.length} sans créneau</div>`});
+  }
+  rows.sort((a,b)=>a.t-b.t);
+  const future=d>=today,m=dayMode(d);
+  const flag=m?`<div class="wk ${m.type==='exam'?'exam':'eve'}"><b>${m.type==='exam'?'Jour d’examen':'Veille d’examen'}</b>${m.type==='exam'?'Révision légère':'Soirée allégée'}</div>`:'';
+  return `<div class="wd${d===today?' today':''}${i>4?' weekend':''}"><div class="wd-head">${DAYS_FR[i]} <span>${new Date(d+'T12:00:00').toLocaleDateString('fr-BE',{day:'numeric',month:'short'})}</span>${future?`<button class="mini" title="Ajouter des révisions ce jour-là" onclick="openExtra('${d}')">+</button>`:''}</div>${future?`<select class="goalsel" title="Objectif de révision de ce jour" onchange="setDayGoal('${d}',this.value)">${goalOptionsHTML(d,'')}</select>`:''}${flag}${rows.length?rows.map(r=>r.html).join(''):'<div class="meta">—</div>'}</div>`;
+ }).join('');
+ $('#weekNote').textContent=diff>150?'Les séances ne sont projetées que sur les 150 prochains jours.':'Les séances en bleu sont des propositions calculées d’après tes échéances, tes trajets, tes repas et l’objectif de chaque jour (modifiable avec le menu sous la date) ; les séances vertes sont celles que tu as validées. Le bouton + ajoute des révisions précises à un jour.';
+}
+
+/* ===== Statistiques ===== */
+function renderStats(){
+ const el=$('#statsBody');if(!el)return;
+ const h=state.history||[],today=todayISO();
+ if(!h.length){el.innerHTML='<div class="card span-12"><div class="empty">Aucune séance enregistrée pour le moment. Dès que tu cliqueras sur « Révisé » dans l\'onglet Aujourd\'hui, tes statistiques apparaîtront ici.</div></div>';return}
+ const fmtMin=m=>m>=60?`${Math.floor(m/60)} h ${String(m%60).padStart(2,'0')}`:`${m} min`;
+ const byDate={};h.forEach(x=>{byDate[x.date]=(byDate[x.date]||0)+(x.minutes||0)});
+ const ws=mondayOf(today);let weekMin=0;for(let i=0;i<7;i++)weekMin+=byDate[plusDays(ws,i)]||0;
+ const weekSes=h.filter(x=>x.date>=ws&&x.date<=plusDays(ws,6)).length;
+ const total=h.reduce((a,x)=>a+(x.minutes||0),0);
+ let streak=0,d=byDate[today]?today:plusDays(today,-1);while(byDate[d]){streak++;d=plusDays(d,-1)}
+ const goal=state.settings.daily==='flex'?0:Number(state.settings.daily||120),doneToday=byDate[today]||0;
+ const last=[];for(let i=13;i>=0;i--)last.push(plusDays(today,-i));
+ const max=Math.max(30,...last.map(x=>byDate[x]||0));
+ const bars=last.map(x=>`<div class="bcol" title="${fmtDate(x)} : ${byDate[x]||0} min"><small>${byDate[x]||''}</small><i style="height:${Math.round((byDate[x]||0)/max*100)}px"></i><small>${new Date(x+'T12:00:00').getDate()}</small></div>`).join('');
+ const subj={};h.forEach(x=>{const k=x.subject||'—';const o=subj[k]||(subj[k]={m:0,n:0,g:0,gn:0});o.m+=x.minutes||0;o.n++;if(x.grade){o.g+=x.grade;o.gn++}});
+ const subjRows=Object.entries(subj).sort((a,b)=>b[1].m-a[1].m),smax=subjRows[0][1].m||1;
+ const hard={};h.forEach(x=>{const k=x.courseId||(x.subject+'|'+x.title);const o=hard[k]||(hard[k]={subject:x.subject,title:x.title,n:0,bad:0});o.n++;if(x.grade===1)o.bad++});
+ const hardRows=Object.values(hard).filter(o=>o.bad>=2).sort((a,b)=>b.bad-a.bad);
+ el.innerHTML=`
+ <div class="card span-12"><div class="statrow" style="grid-template-columns:repeat(4,1fr)"><div class="stat"><strong>${fmtMin(weekMin)}</strong><span>révisé cette semaine</span></div><div class="stat"><strong>${weekSes}</strong><span>séances cette semaine</span></div><div class="stat"><strong>${streak} j</strong><span>jours consécutifs</span></div><div class="stat"><strong>${fmtMin(total)}</strong><span>total depuis le début</span></div></div>${goal?`<div class="meta" style="margin-top:12px">Aujourd'hui : ${doneToday} / ${goal} min</div><div class="progress"><div style="width:${Math.min(100,doneToday/goal*100)}%"></div></div>`:''}</div>
+ <div class="card span-7"><h2>14 derniers jours (minutes)</h2><div class="bars">${bars}</div></div>
+ <div class="card span-5"><h2>Chapitres à retravailler</h2>${hardRows.length?hardRows.map(o=>`<div class="item"><div class="itemmain"><div class="itemtitle">${escapeHTML(o.subject||'')} · ${escapeHTML(o.title||'')}</div><div class="meta">Jugé difficile ${o.bad} fois sur ${o.n} séance(s)</div></div></div>`).join(''):'<div class="empty">Aucun chapitre jugé difficile à répétition pour l\'instant.</div>'}</div>
+ <div class="card span-12"><h2>Temps par matière</h2>${subjRows.map(([k,o])=>`<div class="hbar"><div>${escapeHTML(k)}</div><div class="track"><div style="width:${Math.round(o.m/smax*100)}%"></div></div><div class="muted">${fmtMin(o.m)}${o.gn?' · '+(o.g/o.gn).toFixed(1).replace('.',',')+'/3':''}</div></div>`).join('')}<div class="meta">Le ressenti moyen va de 1 (difficile) à 3 (facile).</div></div>`;
+}
+
+/* ===== Priorité par matière ===== */
+const PRIO_LEVELS={low:['Faible',-3],normal:['Normale',0],high:['Haute',5],max:['Max',10]};
+function prioOf(subject){const p=(state.subjectPrio||{})[subject];if(!p)return 'normal';if(p.until&&p.until<todayISO())return 'normal';return PRIO_LEVELS[p.level]?p.level:'normal'}
+function prioBoost(c){return PRIO_LEVELS[prioOf(c.subject)][1]}
+function setSubjectPrio(subject,level,until){
+ state.subjectPrio=state.subjectPrio||{};
+ if(level==='normal'||!PRIO_LEVELS[level])delete state.subjectPrio[subject];else state.subjectPrio[subject]={level,until:until||''};
+ save();
+}
+function renderSubjectPrio(){
+ const el=$('#subjectPrio');if(!el)return;
+ const subs=[...new Set(state.courses.map(c=>c.subject).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr'));
+ if(!subs.length){el.innerHTML='<div class="empty">Ajoute des chapitres pour régler la priorité de chaque matière.</div>';return}
+ el.innerHTML=subs.map(s=>{
+  const p=(state.subjectPrio||{})[s]||{},raw=PRIO_LEVELS[p.level]?p.level:'normal',expired=raw!=='normal'&&prioOf(s)==='normal';
+  return `<div class="item" style="align-items:center;flex-wrap:wrap"><div class="itemmain"><div class="itemtitle">${escapeHTML(s)}</div>${expired?'<div class="meta">Priorité expirée : elle n\'est plus appliquée.</div>':''}</div><select data-s="${escapeHTML(s)}" data-k="level" style="width:auto">${Object.entries(PRIO_LEVELS).map(([k,v])=>`<option value="${k}"${k===raw?' selected':''}>${v[0]}</option>`).join('')}</select><input type="date" data-s="${escapeHTML(s)}" data-k="until" value="${escapeHTML(p.until||'')}" title="Jusqu'au (facultatif)" style="width:auto"></div>`;
+ }).join('');
+}
+$('#subjectPrio').onchange=e=>{
+ const t=e.target,s=t.dataset.s;if(s===undefined)return;
+ const cur=(state.subjectPrio||{})[s]||{};
+ if(t.dataset.k==='level')setSubjectPrio(s,t.value,cur.until||'');
+ else{if(!cur.level||cur.level==='normal'){alert('Choisis d’abord un niveau de priorité pour cette matière.');renderSubjectPrio();return}setSubjectPrio(s,cur.level,t.value)}
+};
+
+/* ===== Archive de chapitres ===== */
+function doArchive(id){const i=state.courses.findIndex(c=>c.id===id);if(i<0)return;const [c]=state.courses.splice(i,1);c.archivedOn=todayISO();state.archive.push(c);state.extra=(state.extra||[]).filter(x=>x.courseId!==id);if(state.active&&state.active.courseId===id)state.active=null}
+function doRestore(id){const i=state.archive.findIndex(c=>c.id===id);if(i<0)return;const [c]=state.archive.splice(i,1);delete c.archivedOn;if((c.nextReview||'')<todayISO())c.nextReview=todayISO();state.courses.push(c)}
+function archiveCourse(id){if(!confirm('Archiver ce chapitre ? Il disparaît du planning mais reste récupérable dans « Chapitres archivés ».'))return;doArchive(id);save()}
+function restoreCourse(id){doRestore(id);save()}
+function deleteArchived(id){if(!confirm('Supprimer définitivement ce chapitre archivé ?'))return;state.archive=state.archive.filter(c=>c.id!==id);save()}
+function renderArchive(){
+ const el=$('#archiveList');if(!el)return;
+ $('#archiveSummary').textContent=`Chapitres archivés (${state.archive.length})`;
+ el.innerHTML=state.archive.length?state.archive.map(c=>`<div class="item"><div class="itemmain"><div class="itemtitle">${escapeHTML(c.subject)} · ${escapeHTML(c.title)}</div><div class="meta">Archivé le ${fmtDate(c.archivedOn)} · par commande : <code>restaure ${escapeHTML(c.title)}</code></div></div><button class="small" onclick="restoreCourse('${c.id}')">Restaurer</button><button class="small" onclick="deleteArchived('${c.id}')">Supprimer</button></div>`).join(''):'<div class="empty">Aucun chapitre archivé.</div>';
+}
+
+/* ===== Outils de texte : accents, fautes légères, correspondances ===== */
+const esc=escapeHTML;
+const cap=s=>{s=String(s||'').trim();return s.charAt(0).toUpperCase()+s.slice(1)};
+const fold=s=>String(s||'').toLowerCase().replace(/[éèêë]/g,'e').replace(/[àâä]/g,'a').replace(/[îï]/g,'i').replace(/[ôö]/g,'o').replace(/[ùûü]/g,'u').replace(/ç/g,'c').replace(/[’‘]/g,"'");
+const normT=s=>fold(s).replace(/[^a-z0-9]+/g,' ').trim();
+function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
+function wordScore(qw,tw){if(tw===qw)return 1;if(tw.startsWith(qw))return .9;if(qw.length>=3&&tw.includes(qw))return .6;if(qw.length>=4&&lev(qw,tw.slice(0,qw.length))<=1)return .6;if(qw.length>=4&&tw.length>=4&&lev(qw,tw)<=1)return .6;return 0}
+function fuzzy(q,t){const qs=normT(q).split(' ').filter(Boolean),ts=normT(t).split(' ').filter(Boolean);if(!qs.length||!ts.length)return 0;let sum=0;for(const qw of qs){let b=0;for(const tw of ts)b=Math.max(b,wordScore(qw,tw));if(!b)return 0;sum+=b}return sum/qs.length+(normT(q)===normT(t)?1:0)}
+function courseScore(q,c){const t=c.title||'',st=c.subtopic||'',su=c.subject||'';return Math.max(fuzzy(q,t),.95*fuzzy(q,t+' '+st),.9*fuzzy(q,su+' '+t),.85*fuzzy(q,su+' '+t+' '+st))}
+function findCourses(q,list){return list.map(c=>({c,s:courseScore(q,c)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s)}
+function pickCourse(q,list){
+ const r=findCourses(q,list);
+ if(!r.length)return {err:`Aucun chapitre ne correspond à « ${q} ».`};
+ if(r.length===1||r[0].s-r[1].s>=.15)return {c:r[0].c};
+ return {err:`Plusieurs chapitres correspondent à « ${q} » : ${r.slice(0,5).map(x=>x.c.subject+' · '+x.c.title).join(' ; ')}. Précise ton choix.`,many:true};
+}
+function subjectNames(){return [...new Set([...state.courses,...state.archive].map(c=>c.subject).filter(Boolean))]}
+function findSubject(q){
+ const r=subjectNames().map(n=>({n,s:fuzzy(q,n)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s);
+ if(!r.length)return {};
+ if(r.length===1||r[0].s-r[1].s>=.15)return {name:r[0].n};
+ return {many:r.slice(0,4).map(x=>x.n)};
+}
+function findExam(q){
+ const r=state.exams.map(e=>({e,s:Math.max(fuzzy(q,e.title),.9*fuzzy(q,e.subject||''))})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s);
+ if(!r.length)return {err:`Aucun examen ne correspond à « ${q} ». Examens connus : ${state.exams.map(e=>e.title).join(' ; ')||'aucun'}.`};
+ if(r.length===1||r[0].s-r[1].s>=.15)return {e:r[0].e};
+ return {err:`Plusieurs examens correspondent à « ${q} » : ${r.slice(0,4).map(x=>x.e.title).join(' ; ')}. Précise.`};
+}
+const examName=id=>(state.exams.find(e=>e.id===id)||{}).title||'aucun';
+const longDate=iso=>new Date(iso+'T12:00:00').toLocaleDateString('fr-BE',{weekday:'long',day:'numeric',month:'long'});
+
+/* ===== Dates et durées écrites à la main ===== */
+const MONTHS={janvier:1,janv:1,fevrier:2,fevr:2,mars:3,avril:4,avr:4,mai:5,juin:6,juillet:7,juil:7,aout:8,septembre:9,sept:9,octobre:10,oct:10,novembre:11,nov:11,decembre:12,dec:12};
+const WDAYS={lundi:0,mardi:1,mercredi:2,jeudi:3,vendredi:4,samedi:5,dimanche:6};
+function isoFromParts(y,m,d){const dt=new Date(y,m-1,d,12);if(dt.getFullYear()!==y||dt.getMonth()!==m-1||dt.getDate()!==d)return null;return localDateOf(dt.getTime())}
+function resolveDM(d,m,y,prefer){
+ const today=todayISO();
+ if(y){if(y<100)y+=2000;return isoFromParts(y,m,d)}
+ let yy=new Date().getFullYear(),iso=isoFromParts(yy,m,d);
+ if(!iso)return null;
+ if(prefer==='future'&&iso<today)iso=isoFromParts(yy+1,m,d);else if(prefer==='past'&&iso>today)iso=isoFromParts(yy-1,m,d);
+ return iso;
+}
+function extractDate(text,prefer){
+ const orig=' '+text+' ',f=' '+fold(text)+' ',today=todayISO();
+ const cut=(a,b,iso)=>iso?{iso,rest:(orig.slice(0,a)+' '+orig.slice(b)).replace(/\s+/g,' ').trim()}:null;
+ let m;
+ if((m=/(^|[^\d\/.-])(\d{4})-(\d{1,2})-(\d{1,2})(?!\d)/.exec(f)))return cut(m.index+m[1].length,m.index+m[0].length,isoFromParts(+m[2],+m[3],+m[4]));
+ if((m=/(^|[^\d\/.-])(\d{1,2})[\/.-](\d{1,2})(?:[\/.-](\d{2,4}))?(?!\d|[\/.-]\d)/.exec(f)))return cut(m.index+m[1].length,m.index+m[0].length,resolveDM(+m[2],+m[3],m[4]?+m[4]:0,prefer));
+ if((m=/(^|[^\d])(\d{1,2})(?:er)?\s+(janvier|janv|fevrier|fevr|mars|avril|avr|mai|juin|juillet|juil|aout|septembre|sept|octobre|oct|novembre|nov|decembre|dec)\.?(?:\s+(\d{4}))?(?![a-z])/.exec(f)))return cut(m.index+m[1].length,m.index+m[0].length,resolveDM(+m[2],MONTHS[m[3]],m[4]?+m[4]:0,prefer));
+ if((m=/(^|[^a-z])(apres[- ]?demain|demain|aujourd'?hui|avant[- ]?hier|hier)(?![a-z])/.exec(f))){
+  const w=m[2],off=/^apres/.test(w)?2:/^demain/.test(w)?1:/^avant/.test(w)?-2:/^hier/.test(w)?-1:0;
+  return cut(m.index+m[1].length,m.index+m[0].length,plusDays(today,off));
+ }
+ if((m=/(^|[^a-z])(lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)(?![a-z])/.exec(f))){
+  const wd=WDAYS[m[2]],cur=dow(today),delta=prefer==='past'?-((cur-wd+7)%7):((wd-cur+7)%7);
+  return cut(m.index+m[1].length,m.index+m[0].length,plusDays(today,delta));
+ }
+ return null;
+}
+function normDur(t){
+ return String(t)
+  .replace(/(\d+)\s*(?:h|heures?)(?![a-zA-Zà-ÿ])\s*(\d{1,2})?(?:\s*min(?:utes?)?)?/gi,(m,h,mm)=>` ${(+h)*60+(+mm||0)}min `)
+  .replace(/(\d+)\s*(?:min(?:utes?)?|mn)(?![a-zA-Zà-ÿ])/gi,' $1min ')
+  .replace(/\s+/g,' ').trim();
+}
+
+/* ===== Options « mot valeur » (imp 4 diff 5 40min examen pharma …) ===== */
+const OKEYS={importance:'importance',imp:'importance',difficulte:'difficulte',diff:'difficulte',duree:'duree',examen:'examen',exam:'examen',nom:'nom',matiere:'matiere',mat:'matiere',sous:'sous',souspartie:'sous',echeance:'echeance',prochaine:'echeance',poids:'poids',coef:'poids',credits:'poids',credit:'poids'};
+function tokenize(str){const out=[],re=/"([^"]*)"|“([^”]*)”|«([^»]*)»|([^\s,;]+)/g;let m;while((m=re.exec(str))){const q=m[1]??m[2]??m[3];out.push(q!==undefined?{w:q,q:true}:{w:m[4]})}return out}
+function parseOpts(str){
+ const toks=tokenize(normDur(String(str).replace(/:/g,' '))),head=[],opts={},errors=[];
+ let cur=null,buf=[];
+ const flush=()=>{if(cur){const v=buf.join(' ').trim();if(!v)errors.push(`« ${cur} » attend une valeur.`);else opts[cur]=v}cur=null;buf=[]};
+ for(const t of toks){
+  if(!t.q){
+   const k=OKEYS[normT(t.w).replace(/ /g,'')];
+   if(k){flush();cur=k;continue}
+   const d=/^(\d+)min$/.exec(t.w);
+   if(d){if(cur==='duree'&&!buf.length)cur=null;else flush();opts.duree=d[1];continue}
+  }
+  if(cur)buf.push(t.w);else head.push(t.w);
+ }
+ flush();return {head:head.join(' ').trim(),opts,errors};
+}
+function optInt(opts,k,min,max,label,errs){
+ if(opts[k]===undefined)return undefined;
+ const n=Number(String(opts[k]).trim());
+ if(!Number.isInteger(n)||n<min||n>max){errs.push(`${label} doit être un nombre entier entre ${min} et ${max}.`);return undefined}
+ return n;
+}
+function resolveExamOpt(v,errs){
+ const n=normT(v);
+ if(!n||['aucun','aucune','non','sans','none'].includes(n))return '';
+ const r=findExam(v);if(r.err){errs.push(r.err);return undefined}return r.e.id;
+}
+
+/* ===== Les commandes : un mot précis par action ===== */
+const CMDS=[
+ {id:'revise',word:'révisé',al:['revise'],desc:"J'ai révisé un chapitre : le planning avance, rien n'est supprimé.",syn:'révisé <chapitre> [facile|moyen|difficile] [40min] [hier]',ex:['révisé équilibres facile 40min','révisé pharma : pharmacocinétique 45min difficile','révisé'],note:"Sans chapitre : termine la révision commencée avec « commence ». Avec « matière : chapitre » inconnu : le chapitre est créé. Avec une matière seule et une durée : séance libre."},
+ {id:'ajoute',word:'ajoute',al:['ajouter','ajout'],desc:'Crée un nouveau chapitre.',syn:'ajoute <matière> : <chapitre> [sous <texte>] [imp 1-5] [diff 1-5] [40min] [examen <nom>]',ex:['ajoute chimie : thermochimie imp 5 diff 4 40min examen chimie'],note:"Si la matière a un seul examen à venir, il est lié automatiquement."},
+ {id:'modifie',word:'modifie',al:['modifier'],desc:"Change les réglages d'un chapitre existant.",syn:'modifie <chapitre> [imp N] [diff N] [durée N] [examen <nom>|aucun] [nom <nouveau nom>] [matière <x>] [sous <x>] [échéance <date>]',ex:['modifie équilibres imp 5 diff 3 durée 40','modifie thermo examen pharma échéance lundi']},
+ {id:'archive',word:'archive',al:['archiver'],desc:"Tu n'as plus besoin du chapitre : il quitte le planning mais reste récupérable (historique conservé).",syn:'archive <chapitre>',ex:['archive thermo']},
+ {id:'restaure',word:'restaure',al:['restaurer','desarchive'],desc:'Remet un chapitre archivé dans le planning.',syn:'restaure <chapitre>',ex:['restaure thermo']},
+ {id:'supprime',word:'supprime',al:['supprimer','suppr'],desc:"Efface définitivement un chapitre (annulable avec « annule » tant que tu ne recharges pas la page).",syn:'supprime <chapitre>',ex:['supprime thermo']},
+ {id:'focus',word:'focus',al:['priorite','prio'],desc:'Règle la priorité d’une matière : faible, normale, haute (par défaut) ou max, avec une date de fin facultative.',syn:'focus <matière> [faible|normale|haute|max] [jusqu’au <date>]',ex:['focus chimie','focus chimie max jusqu’au 2/12','focus chimie normale'],note:'« focus » seul affiche les priorités en cours.'},
+ {id:'objectif',word:'objectif',al:['obj'],desc:"Fixe l'objectif de révision d'un jour, ou la valeur par défaut de la semaine / du week-end.",syn:'objectif <jour> <durée|repos|libre|auto>   ·   objectif semaine|weekend <durée>',ex:['objectif samedi 5h','objectif dimanche repos','objectif weekend 4h','objectif samedi auto'],note:'Durées proposées : 1 h, 1 h 30, 2 h, 3 h, 4 h, 5 h, 6 h, 8 h (arrondi au plus proche).'},
+ {id:'planifie',word:'planifie',al:['planifier'],desc:'Ajoute des chapitres précis au plan d’un jour (au-delà de l’objectif).',syn:'planifie <jour> : <chapitre>, <chapitre>',ex:['planifie samedi : thermo, équilibres']},
+ {id:'deplanifie',word:'déplanifie',al:['deplanifie','deplanifier'],desc:'Retire des chapitres ajoutés manuellement à un jour.',syn:'déplanifie <jour> : <chapitre>, <chapitre>',ex:['déplanifie samedi : thermo']},
+ {id:'examen',word:'examen',al:['exam'],desc:'Gère les examens : ajouter, décaler, supprimer.',syn:'examen ajoute <nom> <date> [matière <x>]   ·   examen décale <nom> <date>   ·   examen supprime <nom>',ex:['examen ajoute pharma 12/01','examen décale chimie 15 décembre','examen supprime pharma']},
+ {id:'commence',word:'commence',al:['commencer','demarre'],desc:'Démarre une révision (comme le bouton « Commencer »).',syn:'commence <chapitre>',ex:['commence équilibres'],note:'Termine ensuite avec « révisé » (sans rien d’autre).'},
+ {id:'abandonne',word:'abandonne',al:['abandonner'],desc:'Abandonne la révision en cours sans rien enregistrer.',syn:'abandonne',ex:['abandonne']},
+ {id:'liste',word:'liste',al:['lister'],desc:'Affiche des chapitres.',syn:'liste [matière | échus | archives]',ex:['liste','liste chimie','liste échus','liste archives']},
+ {id:'examens',word:'examens',al:[],desc:'Affiche tes examens et le compte à rebours.',syn:'examens',ex:['examens']},
+ {id:'bilan',word:'bilan',al:['stats'],desc:'Résumé de ta semaine de révision.',syn:'bilan',ex:['bilan']},
+ {id:'annule',word:'annule',al:['annuler','undo'],desc:'Annule la dernière modification faite par commande (jusqu’au rechargement de la page).',syn:'annule',ex:['annule']},
+ {id:'aide',word:'aide',al:['commande','commandes','cmd','cmds','help','?'],desc:'Affiche cette liste de commandes. « aide <mot> » détaille une commande.',syn:'aide [mot]',ex:['cmd','aide focus']}
+];
+CMDS.push(
+ {id:'blocus',word:'blocus',al:['retards','raz'],desc:'Remet à zéro les retards : tous les chapitres en retard passent à aujourd’hui (historique conservé).',syn:'blocus   ·   blocus fin',ex:['blocus','blocus fin']},
+ {id:'pause',word:'pause',al:['pauses'],desc:'Démarre ou termine une pause détente (le planning la compte comme du temps occupé).',syn:'pause [activité | durée]   ·   pause fin',ex:['pause','pause marcher','pause 15min','pause fin'],note:'Sans précision, une activité de ta liste de détente est proposée.'},
+ {id:'detente',word:'détente',al:['detente'],desc:'Gère ta liste d’activités de détente.',syn:'détente   ·   détente ajoute <nom> <durée>   ·   détente supprime <nom>',ex:['détente','détente ajoute lecture 20min','détente supprime lecture']}
+);
+const VERBMAP={};CMDS.forEach(c=>[c.word,...c.al].forEach(w=>{VERBMAP[normT(w)||w]=c.id}));
+const AMBIG=['fini','finis','finit','fin','termine','terminer','done','ok','enleve','enlever','retire','retirer','vire','virer','efface','effacer','stop','ferme'];
+const GRADEW={facile:3,moyen:2,moyenne:2,hesitation:2,difficile:1};
+const LEVELW={faible:'low',bas:'low',basse:'low',normal:'normal',normale:'normal',reset:'normal',aucune:'normal',haut:'high',haute:'high',eleve:'high',elevee:'high',max:'max',maximum:'max',maximale:'max'};
+const GOALVALS=[0,60,90,120,180,240,300,360,480];
+const nearestGoal=m=>GOALVALS.reduce((b,v)=>Math.abs(v-m)<=Math.abs(b-m)?v:b,GOALVALS[0]);
+const goalTxt=raw=>raw==='flex'?'à volonté':String(raw)==='0'?'repos':fmtH(Number(raw));
+const chapLabel=c=>`${esc(c.subject)} · ${esc(c.title)}`;
+
+function logSession(c,{grade,mins,date}){
+ c.lastStudied=date;c.lastGrade=grade;c.nextReview=scheduleNext(c,grade,date);c.reviewCount=(c.reviewCount||0)+1;
+ state.history.push({id:uid(),date,courseId:c.id,subject:c.subject,title:c.title,minutes:mins,grade,at:Date.now()});
+ if(state.active&&state.active.courseId===c.id)state.active=null;
+ state.extra=(state.extra||[]).filter(x=>!(x.courseId===c.id&&x.date<=todayISO()));
+}
+
+const HANDLERS={
+ aide(rest){
+  if(rest){const id=VERBMAP[normT(rest.split(/\s+/)[0])]||VERBMAP[rest.trim()];const c=CMDS.find(x=>x.id===id);if(c)return {info:helpHTML([c])}}
+  return {info:helpHTML(CMDS)};
+ },
+ ajoute(rest){
+  const i=rest.indexOf(':');
+  if(i<0)return {err:'Format : ajoute <matière> : <chapitre> [imp 4] [diff 5] [40min] [examen <nom>] [sous <texte>]. Exemple : ajoute chimie : thermochimie imp 5 diff 4 40min'};
+  const subjRaw=rest.slice(0,i).trim(),po=parseOpts(rest.slice(i+1));
+  if(!subjRaw||!po.head)return {err:'Il manque la matière ou le nom du chapitre. Format : ajoute <matière> : <chapitre> …'};
+  const errs=[...po.errors];
+  const imp=optInt(po.opts,'importance',1,5,'L’importance',errs),dif=optInt(po.opts,'difficulte',1,5,'La difficulté',errs),dur=optInt(po.opts,'duree',5,240,'La durée',errs);
+  let exam;if(po.opts.examen!==undefined)exam=resolveExamOpt(po.opts.examen,errs);
+  const bad=Object.keys(po.opts).filter(k=>!['importance','difficulte','duree','examen','sous'].includes(k));
+  if(bad.length)errs.push(`Option inutilisable avec « ajoute » : ${bad.join(', ')}.`);
+  if(errs.length)return {err:errs.join(' ')};
+  const sr=findSubject(subjRaw);
+  if(sr.many)return {err:`Plusieurs matières correspondent à « ${subjRaw} » : ${sr.many.join(' ; ')}. Précise.`};
+  const subject=sr.name||cap(subjRaw),isNew=!sr.name,title=cap(po.head);
+  if(state.courses.some(c=>c.subject===subject&&normT(c.title)===normT(title)))return {err:`Le chapitre « ${subject} · ${title} » existe déjà. Utilise « modifie ».`};
+  let auto='';
+  if(exam===undefined){const up=state.exams.filter(e=>e.date>=todayISO()&&e.subject&&normT(e.subject)===normT(subject));if(up.length===1){exam=up[0].id;auto=up[0].title}else exam=''}
+  const c={id:uid(),subject,title,subtopic:po.opts.sous||'',importance:imp||4,difficulty:dif||4,duration:dur||25,lastStudied:'',nextReview:todayISO(),exam,reviewCount:0};
+  return {label:`Ajout : ${subject} · ${title}`,lines:[`Nouveau chapitre : <b>${chapLabel(c)}</b>${isNew?' (nouvelle matière)':''}`,`Importance ${c.importance}/5 · difficulté ${c.difficulty}/5 · ${c.duration} min${c.subtopic?' · sous-partie : '+esc(c.subtopic):''}`,exam?`Examen lié : ${esc(examName(exam))}${auto?' (lié automatiquement, même matière)':''}`:'Aucun examen lié','À réviser dès aujourd’hui'],apply:()=>{state.courses.push(c)}};
+ },
+ modifie(rest){
+  const po=parseOpts(rest),o=po.opts;
+  if(!po.head)return {err:'Format : modifie <chapitre> imp 5 diff 3 durée 40 examen <nom> nom <nouveau nom> …'};
+  if(po.errors.length)return {err:po.errors.join(' ')};
+  if(!Object.keys(o).length)return {err:'Indique ce qu’il faut changer : imp, diff, durée, examen, nom, matière, sous, échéance. Exemple : modifie équilibres imp 5 durée 40'};
+  const pk=pickCourse(po.head,state.courses);if(pk.err)return {err:pk.err};
+  const c=pk.c,errs=[],ch=[],patch={};
+  const n1=optInt(o,'importance',1,5,'L’importance',errs);if(n1!==undefined&&n1!==c.importance){patch.importance=n1;ch.push(`importance : ${c.importance} → ${n1}`)}
+  const n2=optInt(o,'difficulte',1,5,'La difficulté',errs);if(n2!==undefined&&n2!==c.difficulty){patch.difficulty=n2;ch.push(`difficulté : ${c.difficulty} → ${n2}`)}
+  const n3=optInt(o,'duree',5,240,'La durée',errs);if(n3!==undefined&&n3!==c.duration){patch.duration=n3;ch.push(`durée : ${c.duration} → ${n3} min`)}
+  if(o.examen!==undefined){const id=resolveExamOpt(o.examen,errs);if(id!==undefined&&id!==(c.exam||'')){patch.exam=id;ch.push(`examen : ${examName(c.exam)} → ${examName(id)}`)}}
+  if(o.nom){patch.title=cap(o.nom);ch.push(`nom : ${c.title} → ${patch.title}`)}
+  if(o.matiere){const sr=findSubject(o.matiere);if(sr.many)errs.push(`Plusieurs matières correspondent à « ${o.matiere} » : ${sr.many.join(' ; ')}.`);else{const s=sr.name||cap(o.matiere);if(s!==c.subject){patch.subject=s;ch.push(`matière : ${c.subject} → ${s}${sr.name?'':' (nouvelle)'}`)}}}
+  if(o.sous!==undefined){const v=['aucune','aucun'].includes(normT(o.sous))?'':o.sous;patch.subtopic=v;ch.push(`sous-partie : ${c.subtopic||'aucune'} → ${v||'aucune'}`)}
+  if(o.echeance!==undefined){const d=extractDate(o.echeance,'future');if(!d)errs.push('Date d’échéance non reconnue (ex : 25/11, demain, lundi).');else{patch.nextReview=d.iso;ch.push(`prochaine révision : ${fmtDate(getReviewDate(c))} → ${fmtDate(d.iso)}`)}}
+  if(errs.length)return {err:errs.join(' ')};
+  if(!ch.length)return {err:'Rien à changer : ces valeurs sont déjà les bonnes.'};
+  return {label:`Modification : ${c.title}`,lines:[`Chapitre : <b>${chapLabel(c)}</b>`,...ch.map(esc)],apply:()=>Object.assign(c,patch)};
+ },
+ revise(rest){
+  let t=normDur(rest),mins=null,grade=null,date=todayISO();
+  const md=/(\d+)min/.exec(t);if(md){mins=+md[1];t=t.replace(md[0],' ')}
+  t=t.split(/\s+/).filter(w=>{const g=GRADEW[normT(w)];if(g){grade=g;return false}return true}).join(' ');
+  const dd=extractDate(t,'past');if(dd){date=dd.iso;t=dd.rest}
+  if(date>todayISO())return {err:'La date de révision ne peut pas être dans le futur.'};
+  if(mins!==null&&(mins<1||mins>600))return {err:'La durée doit être comprise entre 1 et 600 minutes.'};
+  t=t.trim();grade=grade||2;
+  const gl={1:'difficile',2:'avec hésitation',3:'facile'}[grade],when=date===todayISO()?'aujourd’hui':longDate(date),nextOf=d=>fmtDate(plusDays(date,{1:1,2:3,3:7}[grade]));
+  const planned=c=>Math.max(10,Math.min(Number(c.duration)||25,Number(state.settings.session)||30));
+  const chapterPlan=(c,isNew)=>{const m=mins??planned(c);return {label:`Révisé : ${c.title}`,lines:[`${isNew?'Nouveau chapitre créé, puis séance':'Séance'} enregistrée : <b>${chapLabel(c)}</b>`,`${m} min · ressenti ${gl} · ${when}`,`Prochaine révision : ${nextOf()}`,'Le chapitre reste dans ta bibliothèque.'],apply:()=>{if(isNew)state.courses.push(c);logSession(c,{grade,mins:m,date})}}};
+  if(!t){
+   const a=activeInfo();
+   if(!a)return {err:'Précise le chapitre. Ex : révisé équilibres facile 40min. (Ou lance « commence <chapitre> », puis tape simplement « révisé ».)'};
+   const m=mins??(a.sameDay?Math.max(1,Math.min(240,a.elapsed)):a.planned);
+   return {label:`Révisé : ${a.course.title}`,lines:[`Fin de la révision en cours : <b>${chapLabel(a.course)}</b>`,`${m} min · ressenti ${gl}`,`Prochaine révision : ${nextOf()}`],apply:()=>logSession(a.course,{grade,mins:m,date})};
+  }
+  const ci=t.indexOf(':');
+  if(ci>=0){
+   const sName=t.slice(0,ci).trim(),cName=t.slice(ci+1).trim();
+   if(!sName||!cName)return {err:'Format : révisé <matière> : <chapitre> [facile|moyen|difficile] [40min]'};
+   const sr=findSubject(sName);if(sr.many)return {err:`Plusieurs matières correspondent à « ${sName} » : ${sr.many.join(' ; ')}. Précise.`};
+   const subj=sr.name||cap(sName),inSubj=state.courses.filter(c=>c.subject===subj);
+   const pk=inSubj.length?pickCourse(cName,inSubj):{};
+   if(pk.c)return chapterPlan(pk.c,false);
+   if(pk.many)return {err:pk.err};
+   return chapterPlan({id:uid(),subject:subj,title:cap(cName),subtopic:'',importance:4,difficulty:4,duration:mins||25,lastStudied:'',nextReview:todayISO(),exam:'',reviewCount:0},true);
+  }
+  const pk=pickCourse(t,state.courses),sr=findSubject(t);
+  if(pk.c)return chapterPlan(pk.c,false);
+  if(sr.name){
+   if(mins===null)return {err:`Plusieurs chapitres ou aucun chapitre précis pour « ${t} ». Pour une séance libre en ${sr.name}, indique la durée (ex : révisé ${t} 45min), ou précise le chapitre.${pk.many?' '+pk.err:''}`};
+   return {label:`Séance libre : ${sr.name}`,lines:[`Séance libre enregistrée en <b>${esc(sr.name)}</b> : ${mins} min · ${when}`,'Elle compte dans tes statistiques mais ne modifie aucune date de révision.'],apply:()=>state.history.push({id:uid(),date,courseId:null,subject:sr.name,title:'Révision libre',minutes:mins,grade})};
+  }
+  if(pk.many)return {err:pk.err};
+  return {err:`Aucun chapitre ni matière ne correspond à « ${t} ». Pour créer le chapitre en même temps : révisé <matière> : <chapitre> 40min`};
+ },
+ archive(rest){
+  if(!rest)return {err:'Format : archive <chapitre>   ·   archive dormants'};
+  if(['dormants','dormant'].includes(normT(rest))){const l=state.courses.filter(isDormant);if(!l.length)return {err:'Aucun chapitre dormant.'};return {label:`Archivage de ${l.length} chapitre(s) dormant(s)`,lines:[`Archiver ${l.length} chapitre(s) liés à un examen passé : ${l.slice(0,5).map(c=>esc(c.title)).join(', ')}${l.length>5?'…':''}`,'Ils restent récupérables (« restaure »).'],apply:()=>l.forEach(c=>doArchive(c.id))}}
+  const pk=pickCourse(rest,state.courses);if(pk.err)return {err:pk.err};const c=pk.c;
+  return {label:`Archivage : ${c.title}`,lines:[`Archiver <b>${chapLabel(c)}</b>`,'Il quitte le planning et la bibliothèque, mais reste récupérable (« restaure »).','Ton historique de révisions est conservé.'],apply:()=>doArchive(c.id)};
+ },
+ restaure(rest){
+  if(!rest)return {err:state.archive.length?`Format : restaure <chapitre>. Archivés : ${state.archive.map(c=>c.title).join(' ; ')}`:'Aucun chapitre archivé.'};
+  const pk=pickCourse(rest,state.archive);if(pk.err)return {err:pk.err.replace('Aucun chapitre','Aucun chapitre archivé')};const c=pk.c;
+  return {label:`Restauration : ${c.title}`,lines:[`Remettre <b>${chapLabel(c)}</b> dans le planning`,'Il sera à réviser dès aujourd’hui.'],apply:()=>doRestore(c.id)};
+ },
+ supprime(rest){
+  if(!rest)return {err:'Format : supprime <chapitre>   (pour un examen : examen supprime <nom>)'};
+  const pk=pickCourse(rest,[...state.courses,...state.archive]);if(pk.err)return {err:pk.err};const c=pk.c,arch=state.archive.includes(c);
+  return {label:`Suppression : ${c.title}`,lines:[`Supprimer définitivement <b>${chapLabel(c)}</b>${arch?' (archivé)':''}`,'Si tu veux seulement le mettre de côté, utilise plutôt « archive ».','Tu pourras annuler avec « annule » tant que tu ne recharges pas la page.'],apply:()=>{state.courses=state.courses.filter(x=>x.id!==c.id);state.archive=state.archive.filter(x=>x.id!==c.id);state.extra=(state.extra||[]).filter(x=>x.courseId!==c.id);if(state.active&&state.active.courseId===c.id)state.active=null}};
+ },
+ focus(rest){
+  if(!rest.trim()){
+   const rows=subjectNames().sort((a,b)=>a.localeCompare(b,'fr')).map(s=>{const p=(state.subjectPrio||{})[s],l=prioOf(s);return `<div>• ${esc(s)} : <b>${PRIO_LEVELS[l][0]}</b>${l!=='normal'&&p&&p.until?' jusqu’au '+fmtDate(p.until):''}</div>`});
+   return {info:`<div class="notice"><b>Priorité par matière</b>${rows.join('')||'<div class="meta">Aucune matière pour le moment.</div>'}<div class="meta">Exemples : <span class="cmdex" data-fill="focus chimie max">focus chimie max</span> · <span class="cmdex" data-fill="focus chimie normale">focus chimie normale</span></div></div>`};
+  }
+  let t=rest.replace(/jusqu['’]?\s*(?:au|a|en)?/i,' '),until='';
+  const dd=extractDate(t,'future');if(dd){until=dd.iso;t=dd.rest}
+  let level=null;t=t.split(/\s+/).filter(w=>{const l=LEVELW[normT(w)];if(l){level=l;return false}return true}).join(' ').trim();
+  level=level||'high';
+  if(!t)return {err:'Indique la matière. Exemple : focus chimie max jusqu’au 2/12'};
+  const sr=findSubject(t);
+  if(sr.many)return {err:`Plusieurs matières correspondent à « ${t} » : ${sr.many.join(' ; ')}. Précise.`};
+  if(!sr.name)return {err:`Aucune matière ne correspond à « ${t} ». Matières : ${subjectNames().join(' ; ')||'aucune'}.`};
+  if(until&&until<todayISO())return {err:'La date de fin est déjà passée.'};
+  if(level==='normal')until='';
+  const s=sr.name,old=prioOf(s);
+  return {label:`Priorité : ${s}`,lines:[`Priorité de <b>${esc(s)}</b> : ${PRIO_LEVELS[old][0]} → <b>${PRIO_LEVELS[level][0]}</b>${until?' jusqu’au '+fmtDate(until):''}`,level==='normal'?'Retour au calcul habituel.':`Les chapitres de cette matière remontent dans le planning (${PRIO_LEVELS[level][1]>0?'+':''}${PRIO_LEVELS[level][1]} sur le score de priorité).`],apply:()=>{state.subjectPrio=state.subjectPrio||{};if(level==='normal')delete state.subjectPrio[s];else state.subjectPrio[s]={level,until}}};
+ },
+ objectif(rest){
+  let t=normDur(rest),val=null,mode=null,defTarget=null;
+  const md=/(\d+)min/.exec(t);if(md){val=+md[1];t=t.replace(md[0],' ')}
+  if(/(^|[^a-z])repos(?![a-z])/.test(fold(t))){val=0;t=t.replace(/repos/i,' ')}
+  if(/(^|[^a-z])auto(?![a-z])/.test(fold(t))){mode='auto';t=t.replace(/auto/i,' ')}
+  if(/(^|[^a-z])(libre|flex|volonte)(?![a-z])/.test(fold(t))){mode='flex';t=t.replace(/libre|flex|volont[ée]/i,' ')}
+  if(/week[- ]?end/.test(fold(t))){defTarget='dailyWeekend';t=t.replace(/week[- ]?end/i,' ')}
+  else if(/(^|[^a-z])semaine(?![a-z])/.test(fold(t))){defTarget='daily';t=t.replace(/semaine/i,' ')}
+  const days=[];let dd;while((dd=extractDate(t,'future'))){if(!days.includes(dd.iso))days.push(dd.iso);t=dd.rest}
+  if(!defTarget&&!days.length)return {err:'Indique le jour. Exemples : objectif samedi 5h · objectif dimanche repos · objectif weekend 4h · objectif samedi auto'};
+  let v;
+  if(mode==='flex')v='flex';else if(mode==='auto')v=null;else if(val!==null)v=String(nearestGoal(val));else return {err:'Indique la durée : 4h, 90min, repos, libre ou auto.'};
+  if(days.some(d=>d<todayISO()))return {err:'Ce jour est déjà passé.'};
+  const note=(mode===null&&val>0&&nearestGoal(val)!==val)?` (arrondi à ${fmtH(nearestGoal(val))})`:'';
+  if(defTarget){
+   if(v===null)return {err:'« auto » n’a de sens que pour un jour précis.'};
+   if(v==='0')return {err:'Pour les réglages par défaut, choisis une durée d’au moins 1 h ou « libre ». Pour un jour de repos : objectif <jour> repos.'};
+   const lab=defTarget==='daily'?'en semaine (lun.–ven.)':'le week-end (sam.–dim.)';
+   return {label:`Objectif ${lab}`,lines:[`Objectif par défaut ${lab} : ${goalTxt(state.settings[defTarget])} → <b>${goalTxt(v)}</b>${note}`],apply:()=>{state.settings[defTarget]=v}};
+  }
+  return {label:`Objectif : ${days.length} jour(s)`,lines:days.map(d=>`${esc(longDate(d))} : ${goalTxt(goalRaw(d))} → <b>${v===null?'automatique ('+goalTxt(String(dow(d)>=5?state.settings.dailyWeekend:state.settings.daily))+')':goalTxt(v)}</b>${v===null?'':note}`),apply:()=>{state.dayGoals=state.dayGoals||{};days.forEach(d=>{if(v===null)delete state.dayGoals[d];else state.dayGoals[d]=v})}};
+ },
+ planifie(rest,remove){
+  const word=remove?'déplanifie':'planifie',i=rest.indexOf(':');
+  if(i<0)return {err:`Format : ${word} <jour> : <chapitre>, <chapitre>. Exemple : ${word} samedi : thermo, équilibres`};
+  const d=extractDate(rest.slice(0,i),'future');
+  if(!d||d.rest.trim())return {err:'Jour non reconnu avant les « : » (ex : samedi, demain, 21/11).'};
+  if(d.iso<todayISO())return {err:'Ce jour est déjà passé.'};
+  const names=rest.slice(i+1).split(/[,;]|\s\+\s/).map(x=>x.trim()).filter(Boolean);
+  if(!names.length)return {err:'Indique au moins un chapitre après les « : ».'};
+  const chosen=[],errs=[];
+  names.forEach(n=>{const pk=pickCourse(n,state.courses);if(pk.err)errs.push(pk.err);else if(!chosen.includes(pk.c))chosen.push(pk.c)});
+  if(errs.length)return {err:errs.join(' ')};
+  const has=c=>(state.extra||[]).some(x=>x.date===d.iso&&x.courseId===c.id);
+  if(remove){
+   const nope=chosen.filter(c=>!has(c));if(nope.length)return {err:`Pas ajouté manuellement à ce jour : ${nope.map(c=>c.title).join(' ; ')}.`};
+   return {label:`Retrait : ${chosen.length} chapitre(s)`,lines:[`${esc(longDate(d.iso))} : retirer ${chosen.map(c=>'<b>'+esc(c.title)+'</b>').join(', ')}`],apply:()=>{state.extra=state.extra.filter(x=>!(x.date===d.iso&&chosen.some(c=>c.id===x.courseId)))}};
+  }
+  const fresh=chosen.filter(c=>!has(c));
+  if(!fresh.length)return {err:'Ces chapitres sont déjà ajoutés à ce jour.'};
+  return {label:`Planification : ${fresh.length} chapitre(s)`,lines:[`${esc(longDate(d.iso))} : ajouter ${fresh.map(c=>'<b>'+esc(c.title)+'</b>').join(', ')}`,'Ils s’ajoutent au plan du jour, même au-delà de l’objectif.'],apply:()=>{state.extra=state.extra||[];fresh.forEach(c=>state.extra.push({id:uid(),date:d.iso,courseId:c.id}))}};
+ },
+ deplanifie(rest){return HANDLERS.planifie(rest,true)},
+ examen(rest){
+  const m=/^(\S+)\s*([\s\S]*)$/.exec(rest.trim()),usage='Format : examen ajoute <nom> <date> · examen décale <nom> <date> · examen supprime <nom>';
+  if(!m)return {err:usage};
+  const sub=normT(m[1]),r=m[2].trim();
+  if(['ajoute','ajouter'].includes(sub)){
+   const d=extractDate(r,'future');if(!d)return {err:'Date non reconnue. Exemples : 12/01, 12 janvier, 2027-01-12. '+usage};
+   const po=parseOpts(d.rest);if(po.errors.length)return {err:po.errors.join(' ')};
+   const head=po.head;if(!head)return {err:'Indique le nom de l’examen. Exemple : examen ajoute pharma 12/01'};
+   let subject='',title=cap(head);
+   const subjQ=po.opts.matiere||head.replace(/\bexamen\b/i,'').trim()||head,sr=findSubject(subjQ);
+   if(po.opts.matiere)subject=sr.name||cap(po.opts.matiere);else if(sr.name){subject=sr.name;if(!/examen|dispensatoire|partiel|test/i.test(head))title='Examen '+sr.name}
+   if(d.iso<todayISO())return {err:'Cette date est déjà passée.'};
+   if(state.exams.some(e=>normT(e.title)===normT(title)&&e.date===d.iso))return {err:'Cet examen existe déjà à cette date.'};
+   const errs=[],wv=optInt(po.opts,'poids',1,12,'Le poids',errs);if(errs.length)return {err:errs.join(' ')};
+   const ex={id:uid(),title,subject,date:d.iso,notes:''};if(wv)ex.weight=wv;
+   return {label:`Examen ajouté : ${title}`,lines:[`Nouvel examen : <b>${esc(title)}</b>${subject?' ('+esc(subject)+')':''}`,esc(longDate(d.iso)),'Pour lier des chapitres : <code>modifie &lt;chapitre&gt; examen &lt;nom&gt;</code>'],apply:()=>{state.exams.push(ex)}};
+  }
+  if(['decale','decaler','deplace','deplacer'].includes(sub)){
+   const d=extractDate(r,'future');if(!d||!d.rest.trim())return {err:'Format : examen décale <nom> <date>. Exemple : examen décale chimie 15 décembre'};
+   const pk=findExam(d.rest);if(pk.err)return {err:pk.err};const e=pk.e;
+   if(d.iso<todayISO())return {err:'Cette date est déjà passée.'};
+   return {label:`Examen décalé : ${e.title}`,lines:[`<b>${esc(e.title)}</b> : ${esc(fmtDate(e.date))} → <b>${esc(longDate(d.iso))}</b>`],apply:()=>{e.date=d.iso}};
+  }
+  if(['supprime','supprimer','suppr'].includes(sub)){
+   if(!r)return {err:'Format : examen supprime <nom>'};
+   const pk=findExam(r);if(pk.err)return {err:pk.err};const e=pk.e,linked=state.courses.filter(c=>c.exam===e.id).length;
+   return {label:`Examen supprimé : ${e.title}`,lines:[`Supprimer l’examen <b>${esc(e.title)}</b> (${esc(fmtDate(e.date))})`,linked?`${linked} chapitre(s) lié(s) perdront leur examen.`:'Aucun chapitre n’y est lié.'],apply:()=>{state.exams=state.exams.filter(x=>x.id!==e.id);state.courses.forEach(c=>{if(c.exam===e.id)c.exam=''})}};
+  }
+  return {err:usage};
+ },
+ commence(rest){
+  if(!rest)return {err:'Format : commence <chapitre>'};
+  if(state.active)return {err:'Une révision est déjà en cours. Termine-la avec « révisé » ou abandonne-la avec « abandonne ».'};
+  const pk=pickCourse(rest,state.courses);if(pk.err)return {err:pk.err};const c=pk.c;
+  return {label:`Début : ${c.title}`,lines:[`Commencer <b>${chapLabel(c)}</b> maintenant`,'Elle sera marquée « en cours » dans ton agenda. Termine avec « révisé ».'],apply:()=>{state.active={courseId:c.id,startedAt:Date.now()}}};
+ },
+ abandonne(){
+  const a=activeInfo();if(!a)return {err:'Aucune révision en cours.'};
+  return {label:'Révision abandonnée',lines:[`Abandonner la révision en cours : <b>${chapLabel(a.course)}</b>`,'Rien n’est enregistré.'],apply:()=>{state.active=null}};
+ },
+ liste(rest){
+  const q=normT(rest);let list=state.courses,title='Tous les chapitres';
+  if(['echus','echu','dus','a reviser'].includes(q)){list=state.courses.filter(c=>getReviewDate(c)<=todayISO());title='Chapitres à réviser (échus)'}
+  else if(['archives','archive','archives '].includes(q)){list=state.archive;title='Chapitres archivés'}
+  else if(['dormants','dormant'].includes(q)){list=state.courses.filter(isDormant);title='Chapitres dormants (examen passé)'}
+  else if(q){const sr=findSubject(q);if(sr.many)return {err:`Plusieurs matières correspondent : ${sr.many.join(' ; ')}.`};if(!sr.name)return {err:`Aucune matière ne correspond à « ${rest} ». Essaie : liste, liste échus, liste archives.`};list=state.courses.filter(c=>c.subject===sr.name);title='Matière : '+sr.name}
+  if(!list.length)return {info:`<div class="notice"><b>${esc(title)}</b><div class="meta">Aucun chapitre.</div></div>`};
+  const by={};list.forEach(c=>(by[c.subject]=by[c.subject]||[]).push(c));
+  const body=Object.keys(by).sort((a,b)=>a.localeCompare(b,'fr')).map(s=>`<div style="margin-top:8px"><b>${esc(s)}</b> <span class="meta">(${by[s].length})</span>${by[s].sort((a,b)=>getReviewDate(a).localeCompare(getReviewDate(b))).map(c=>`<div class="meta">• ${esc(c.title)} — imp ${c.importance} · diff ${c.difficulty} · ${c.duration} min · prochaine : ${fmtDate(getReviewDate(c))}</div>`).join('')}</div>`).join('');
+  return {info:`<div class="notice" style="max-height:50vh;overflow:auto"><b>${esc(title)}</b> (${list.length})${body}</div>`};
+ },
+ examens(){
+  const today=todayISO();
+  if(!state.exams.length)return {info:'<div class="notice">Aucun examen enregistré. Exemple : <span class="cmdex" data-fill="examen ajoute pharma 12/01">examen ajoute pharma 12/01</span></div>'};
+  return {info:`<div class="notice"><b>Examens</b>${state.exams.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(e=>{const d=dayDiff(e.date,today);return `<div class="meta">• ${esc(e.title)} — ${esc(fmtDate(e.date))} · ${d<0?'passé':d===0?'aujourd’hui':'J-'+d}</div>`}).join('')}</div>`};
+ },
+ bilan(){
+  const h=state.history,today=todayISO(),ws=mondayOf(today),wk=h.filter(x=>x.date>=ws&&x.date<=plusDays(ws,6)),sum=a=>a.reduce((t,x)=>t+(x.minutes||0),0),by={};
+  wk.forEach(x=>{const k=x.subject||'—';by[k]=(by[k]||0)+(x.minutes||0)});
+  return {info:`<div class="notice"><b>Bilan de la semaine</b><div class="meta">Aujourd’hui : ${fmtH(minsDoneOn(today))} · cette semaine : ${fmtH(sum(wk))} en ${wk.length} séance(s) · total : ${fmtH(sum(h))}</div>${Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([k,m])=>`<div class="meta">• ${esc(k)} : ${fmtH(m)}</div>`).join('')}</div>`};
+ },
+ annule(){return {direct:true,run:()=>cmdDoUndo()}}
+};
+function helpHTML(list){
+ return `<div class="cmdhelp"><div class="meta" style="margin-bottom:8px">Chaque action a son mot précis : « fini », « terminé » ou « retire » sont volontairement refusés pour éviter les erreurs. Clique sur un exemple pour le copier. Les chapitres se retrouvent avec un morceau de leur nom (accents et petites fautes tolérés) ; mets un nom entre guillemets s’il contient un mot-clé (imp, diff, examen, sous…). Chaque commande affiche un aperçu avant d’être appliquée.</div><table>${list.map(c=>`<tr><td><b>${esc(c.word)}</b>${c.al.length?`<div class="meta">aussi : ${c.al.map(esc).join(', ')}</div>`:''}</td><td>${esc(c.desc)}<div class="meta"><code>${esc(c.syn)}</code></div>${c.note?`<div class="meta">${esc(c.note)}</div>`:''}${c.ex.map(e=>`<div><span class="cmdex" data-fill="${esc(e)}">${esc(e)}</span></div>`).join('')}</td></tr>`).join('')}</table></div>`;
+}
+function runCommand(text){
+ text=text.trim().replace(/^\/+\s*/,'');
+ if(!text)return {err:'Tape une commande, ou « cmd » pour voir la liste.'};
+ if(text[0]==='?')text='aide '+text.slice(1);
+ const m=/^(\S+)\s*([\s\S]*)$/.exec(text),w=m[1],rest=m[2].trim(),nw=normT(w),id=VERBMAP[nw]||VERBMAP[w];
+ if(!id){
+  if(AMBIG.includes(nw))return {errHtml:`« <b>${esc(w)}</b> » peut vouloir dire plusieurs choses, donc je ne l’interprète pas. Choisis le mot exact :<ul><li><code>révisé &lt;chapitre&gt;</code> : j’ai révisé (rien n’est supprimé)</li><li><code>archive &lt;chapitre&gt;</code> : je n’en ai plus besoin (récupérable)</li><li><code>supprime &lt;chapitre&gt;</code> : effacer définitivement</li></ul>`};
+  let best=null,bd=3;CMDS.forEach(c=>[c.word,...c.al].forEach(x=>{const d=lev(nw,normT(x));if(d<bd){bd=d;best=c}}));
+  return {err:`Commande « ${w} » inconnue.${best?` Tu voulais dire « ${best.word} » ?`:''} Tape cmd pour la liste des commandes.`};
+ }
+ return HANDLERS[id](rest);
+}
+
+/* ===== Barre de commandes : aperçu, application, annulation ===== */
+const cmdIn=$('#cmdInput'),cmdOut=$('#cmdOut'),cmdSug=$('#cmdSuggest'),cmdUndo=[];
+let cmdPending=null;
+const cmdSnap=()=>structuredClone({courses:state.courses,archive:state.archive,exams:state.exams,history:state.history,settings:state.settings,dayGoals:state.dayGoals,extra:state.extra,active:state.active,subjectPrio:state.subjectPrio,detente:state.detente,pauses:state.pauses,pauseActive:state.pauseActive,exoDone:state.exoDone});
+function cmdShow(html,cls){cmdOut.className=cls||'';cmdOut.innerHTML='<button class="small cmdclose" type="button" data-act="close" title="Fermer" aria-label="Fermer">✕</button>'+html}
+function cmdClear(){cmdPending=null;cmdOut.className='hidden';cmdOut.innerHTML=''}
+function cmdDoUndo(){
+ const e=cmdUndo.pop();
+ if(!e){cmdShow('<div class="notice warn">Rien à annuler.</div>');return}
+ Object.assign(state,structuredClone(e.snap));cmdPending=null;save();fillSettings();
+ cmdShow(`<div class="notice ok">↩ Annulé : ${esc(e.label)}</div>`);
+}
+function cmdApply(){
+ const p=cmdPending&&cmdPending.plan;if(!p)return;
+ cmdUndo.push({label:p.label,snap:cmdSnap()});if(cmdUndo.length>15)cmdUndo.shift();
+ p.apply();cmdPending=null;cmdIn.value='';updateSuggest();save();
+ cmdShow(`<div class="notice ok">✓ ${esc(p.label)} <button class="small" data-act="undo" style="margin-left:8px">Annuler cette modification</button></div>`);
+}
+function cmdSubmit(){
+ const text=cmdIn.value.trim();if(!text)return;
+ if(cmdPending&&cmdPending.text===text){cmdApply();return}
+ let r;try{r=runCommand(text)}catch(e){r={err:'Commande non comprise ('+e.message+'). Tape cmd pour la liste.'}}
+ cmdPending=null;
+ if(r.errHtml){cmdShow(`<div class="notice warn">${r.errHtml}</div>`);return}
+ if(r.err){cmdShow(`<div class="notice warn">${esc(r.err)}</div>`);return}
+ if(r.info){cmdShow(r.info);return}
+ if(r.direct){cmdIn.value='';updateSuggest();r.run();return}
+ cmdPending={text,plan:r};
+ cmdShow(`<div class="notice"><strong>Aperçu</strong> · rien n’est modifié tant que tu n’as pas appliqué<ul>${r.lines.map(l=>`<li>${l}</li>`).join('')}</ul><div class="actions"><button class="primary small" data-act="apply">Appliquer (Entrée)</button><button class="small" data-act="cancel">Annuler</button></div></div>`);
+}
+function cmdSuggestions(text){
+ const t=text.replace(/^\/+/,'');if(!t.trim())return [];
+ if(!/\s/.test(t)){const n=normT(t);return CMDS.filter(c=>[c.word,...c.al].some(w=>normT(w).startsWith(n))).slice(0,8).map(c=>({label:c.word,fill:c.word+' '}))}
+ const m=/^(\S+)\s+([\s\S]*)$/.exec(t),id=VERBMAP[normT(m[1])]||VERBMAP[m[1]],rest=m[2];
+ if(['revise','modifie','archive','supprime','commence','restaure'].includes(id)){
+  if(rest.includes(':'))return [];
+  const po=parseOpts(rest);if(Object.keys(po.opts).length)return [];
+  const pool=id==='restaure'?state.archive:id==='supprime'?[...state.courses,...state.archive]:state.courses;
+  const list=po.head?findCourses(po.head,pool).map(x=>x.c):pool.slice().sort((a,b)=>score(b)-score(a));
+  if(list.length===1&&normT(list[0].title)===normT(po.head))return [];
+  return list.slice(0,6).map(c=>({label:`${c.subject} · ${c.title}`,fill:`${m[1]} ${c.title} `}));
+ }
+ if(id==='focus'&&!/\s/.test(rest.trim()))return subjectNames().filter(s=>!rest.trim()||fuzzy(rest.trim(),s)>0).slice(0,6).map(s=>({label:s,fill:`${m[1]} ${s} `}));
+ if(id==='examen'){
+  if(!/\s/.test(rest.trim()))return ['ajoute','décale','supprime'].filter(x=>normT(x).startsWith(normT(rest.trim()))).map(x=>({label:x,fill:`${m[1]} ${x} `}));
+  const m2=/^(\S+)\s+([\s\S]*)$/.exec(rest.trim());
+  if(m2&&['decale','supprime'].includes(normT(m2[1]))){const q=m2[2];return state.exams.filter(e=>!q||fuzzy(q,e.title)>0).slice(0,5).map(e=>({label:e.title,fill:`${m[1]} ${m2[1]} ${e.title} `}))}
+ }
+ return [];
+}
+function updateSuggest(){cmdSug.innerHTML=cmdSuggestions(cmdIn.value).map(s=>`<button type="button" class="chip" data-fill="${esc(s.fill)}">${esc(s.label)}</button>`).join('')}
+cmdIn.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();cmdSubmit()}else if(e.key==='Escape'){cmdIn.value='';cmdClear();updateSuggest()}});
+cmdIn.addEventListener('input',()=>{if(cmdPending&&cmdIn.value.trim()!==cmdPending.text)cmdClear();updateSuggest()});
+$('#cmdGo').onclick=cmdSubmit;
+document.addEventListener('click',e=>{
+ const b=e.target.closest('#cmdbar [data-act],#cmdbar [data-fill]');if(!b)return;
+ if(b.dataset.fill!==undefined){cmdIn.value=b.dataset.fill;cmdIn.focus();updateSuggest();return}
+ if(b.dataset.act==='apply')cmdApply();else if(b.dataset.act==='cancel')cmdClear();else if(b.dataset.act==='undo')cmdDoUndo();else if(b.dataset.act==='close')cmdClear();
+});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)&&!document.querySelector('dialog[open]')){e.preventDefault();setCmdFold(false);cmdIn.focus()}});
+
+/* ===== v7 : barre de commandes repliable, matières, détente, commandes pause ===== */
+function setCmdFold(f){
+ const b=$('#cmdBody'),btn=$('#cmdFold');if(!b||!btn)return;
+ b.classList.toggle('hidden',f);btn.textContent=f?'Déplier':'Replier';btn.setAttribute('aria-expanded',String(!f));
+ try{localStorage.setItem('revise-cmd-folded',f?'1':'0')}catch(e){}
+}
+$('#cmdFold').onclick=()=>setCmdFold(!$('#cmdBody').classList.contains('hidden'));
+try{setCmdFold(localStorage.getItem('revise-cmd-folded')==='1')}catch(e){}
+cmdIn.addEventListener('keydown',e=>{if(e.key==='Escape'){cmdClear();cmdIn.value='';updateSuggest()}});
+
+function renderSubjectList(){
+ const dl=$('#subjectList');if(!dl)return;
+ const set=new Set();
+ [...state.courses,...state.archive].forEach(c=>c.subject&&set.add(c.subject));
+ state.exams.forEach(e=>e.subject&&set.add(e.subject));
+ Object.keys(state.subjectPrio||{}).forEach(s=>set.add(s));
+ dl.innerHTML=[...set].sort((a,b)=>a.localeCompare(b,'fr')).map(s=>`<option value="${escapeHTML(s)}"></option>`).join('');
+}
+
+function renderDetente(){
+ const el=$('#detenteList');if(!el)return;
+ const list=state.detente||[];
+ el.innerHTML=list.length?list.map(a=>`<div class="item"><div class="itemmain"><div class="itemtitle">${escapeHTML(a.name)}</div><div class="meta">${a.min} min</div></div><button class="small" onclick="delDetente('${a.id}')">Retirer</button></div>`).join(''):'<div class="empty">Aucune activité : ajoutes-en pour que l’appli t’en propose.</div>';
+}
+function delDetente(id){state.detente=(state.detente||[]).filter(a=>a.id!==id);save()}
+$('#detenteForm').onsubmit=e=>{
+ e.preventDefault();const f=new FormData(e.target),name=String(f.get('name')||'').trim(),min=Math.max(5,Math.min(180,Number(f.get('min'))||15));
+ if(!name)return;state.detente=state.detente||[];state.detente.push({id:uid(),name,min});e.target.reset();save();
+};
+
+const DETENTE_DEFAULT=()=>[{id:uid(),name:'Marcher dehors',min:20},{id:uid(),name:'Étirements / respirer',min:10},{id:uid(),name:'Appeler un proche',min:15},{id:uid(),name:'Musique / série',min:30},{id:uid(),name:'Natation',min:60}];
+
+HANDLERS.pause=function(rest){
+ const q=normT(rest);
+ const pi=pauseInfo();
+ if(['fin','stop','reprise','reprendre','termine'].includes(q)){
+  if(!pi)return {err:'Aucune pause en cours.'};
+  return {label:'Pause terminée',lines:[`Terminer la pause <b>${esc(pi.name)}</b> (${pi.elapsed} min)`],apply:()=>doEndPause()};
+ }
+ if(pi)return {err:`Une pause est déjà en cours (${pi.name}). Termine-la avec « pause fin ».`};
+ let min=null,name='';
+ const dm=/(\d+)\s*(?:min|m)?\b/.exec(normDur(rest));
+ const list=state.detente||[];
+ let rest2=rest;
+ if(dm){min=Number(dm[1]);rest2=rest.replace(/\d+\s*(?:min(?:utes?)?|mn|m|h)?/i,'').trim()}
+ if(rest2){
+  const hit=list.map(a=>({a,s:fuzzy(rest2,a.name)})).filter(x=>x.s>0).sort((x,y)=>y.s-x.s)[0];
+  if(hit){name=hit.a.name;if(min===null)min=hit.a.min}else name=cap(rest2);
+ }
+ if(!name){const a=pickActivity(min||20,todayISO()+':'+Date.now(),'long');name=a.name;if(min===null)min=a.min}
+ if(min===null)min=15;
+ min=Math.max(5,Math.min(180,min));
+ return {label:`Pause : ${name}`,lines:[`Commencer une pause de <b>${min} min</b> : ${esc(name)}`,'Le planning la compte comme du temps occupé. Termine avec <code>pause fin</code>.'],apply:()=>doStartPause(min,name)};
+};
+HANDLERS.detente=function(rest){
+ const m=/^(\S+)\s*([\s\S]*)$/.exec(rest.trim());
+ if(!m){
+  const list=state.detente||[];
+  return {info:`<div class="notice"><b>Activités de détente</b>${list.map(a=>`<div class="meta">• ${esc(a.name)} — ${a.min} min</div>`).join('')||'<div class="meta">Aucune.</div>'}<div class="meta" style="margin-top:6px">Ajouter : <span class="cmdex" data-fill="détente ajoute lecture 20min">détente ajoute lecture 20min</span> · Retirer : <span class="cmdex" data-fill="détente supprime lecture">détente supprime lecture</span></div></div>`};
+ }
+ const sub=normT(m[1]),r=m[2].trim();
+ if(['ajoute','ajouter'].includes(sub)){
+  const dm=/(\d+)\s*(?:min(?:utes?)?|mn|m)?\s*$/i.exec(normDur(r)),min=dm?Math.max(5,Math.min(180,Number(dm[1]))):15;
+  const name=cap(r.replace(/\d+\s*(?:min(?:utes?)?|mn|m|h)?\s*$/i,'').trim());
+  if(!name)return {err:'Format : détente ajoute <nom> <durée>. Exemple : détente ajoute lecture 20min'};
+  return {label:`Détente ajoutée : ${name}`,lines:[`Nouvelle activité : <b>${esc(name)}</b> (${min} min)`],apply:()=>{state.detente=state.detente||[];state.detente.push({id:uid(),name,min})}};
+ }
+ if(['supprime','supprimer','suppr'].includes(sub)){
+  const list=state.detente||[],hit=list.map(a=>({a,s:fuzzy(r,a.name)})).filter(x=>x.s>0).sort((x,y)=>y.s-x.s)[0];
+  if(!hit)return {err:`Aucune activité ne correspond à « ${r} ».`};
+  return {label:`Détente retirée : ${hit.a.name}`,lines:[`Retirer l’activité <b>${esc(hit.a.name)}</b> de la liste`],apply:()=>{state.detente=state.detente.filter(x=>x.id!==hit.a.id)}};
+ }
+ return {err:'Format : détente · détente ajoute <nom> <durée> · détente supprime <nom>'};
+};
+
+function lateCourses(){const t=todayISO();return state.courses.filter(c=>getReviewDate(c)<t&&!isDormant(c))}
+function resetLate(){const t=todayISO();lateCourses().forEach(c=>{c.nextReview=t});state.settings.blocus=true}
+function resetLateBtn(){const n=lateCourses().length;if(confirm(`Activer le mode blocus et remettre à aujourd’hui ${n} chapitre(s) en retard ? L’historique et le nombre de révisions sont conservés.`)){resetLate();save()}}
+HANDLERS.blocus=function(rest){
+ if(normT(rest)==='fin')return {label:'Mode blocus désactivé',lines:['Les retards sont de nouveau affichés et comptés.'],apply:()=>{state.settings.blocus=false}};
+ const l=lateCourses();
+ return {label:`Mode blocus activé (${l.length} retard(s) remis à zéro)`,lines:['<b>Mode blocus</b> : les retards ne sont plus affichés ni comptés ; le planning suit uniquement les examens.',`Remettre à aujourd’hui <b>${l.length}</b> chapitre(s) en retard : ${l.slice(0,5).map(c=>esc(c.title)).join(', ')}${l.length>5?'…':''}`,'Historique, révisions déjà faites et chapitres archivés sont conservés ; seules les dates d’échéance changent. Désactivation : <code>blocus fin</code>.'],apply:()=>resetLate()};
+};
+
+/* ===== Chronomètre de séance (barre en haut) ===== */
+let _ac=null;
+function timerPrime(){
+ try{if(!_ac){const A=window.AudioContext||window.webkitAudioContext;if(A)_ac=new A()}if(_ac&&_ac.state==='suspended')_ac.resume()}catch(e){}
+ try{if('Notification' in window&&Notification.permission==='default')Notification.requestPermission()}catch(e){}
+}
+function timerBeep(){
+ try{if(!_ac)return;const t0=_ac.currentTime;[0,0.35,0.7].forEach(d=>{const o=_ac.createOscillator(),g=_ac.createGain();o.type='sine';o.frequency.value=880;g.gain.setValueAtTime(0.0001,t0+d);g.gain.exponentialRampToValueAtTime(0.3,t0+d+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t0+d+0.3);o.connect(g);g.connect(_ac.destination);o.start(t0+d);o.stop(t0+d+0.32)})}catch(e){}
+}
+const mmss=ms=>{const s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),r=s%60,p=n=>String(n).padStart(2,'0');return (h?h+':'+p(m):p(m))+':'+p(r)};
+function timerPauseToggle(){
+ const a=state.active;if(!a)return;
+ if(a.paused){a.pausedTotal=(a.pausedTotal||0)+(Date.now()-a.paused);a.paused=null}else a.paused=Date.now();
+ save();
+}
+function timerExtend(min){const a=state.active;if(!a)return;a.extra=(Number(a.extra)||0)+min;a.alerted=false;save()}
+function timerFinish(){const a=state.active;if(!a)return;if(a.paused){a.pausedTotal=(a.pausedTotal||0)+(Date.now()-a.paused);a.paused=null}completeCourse(a.courseId)}
+function timerCancel(){if(confirm('Annuler cette révision en cours ?'))cancelActive()}
+function renderTimer(){
+ const bar=$('#timerBar');if(!bar)return;
+ const act=activeInfo();
+ if(!act){bar.classList.add('hidden');if(document.title.startsWith('⏱')||document.title.startsWith('⏸')||document.title.startsWith('🔔'))document.title='Révise — Planificateur personnel';return}
+ const a=state.active,target=act.planned*60000,over=act.ms>=target;
+ if(over&&!a.alerted&&!a.paused){
+  a.alerted=true;try{localStorage.setItem('revise-app-uclouvain-v2',JSON.stringify(state))}catch(e){}
+  timerBeep();
+  try{if('Notification' in window&&Notification.permission==='granted')new Notification('Séance terminée',{body:act.course.subject+' · '+act.course.title+' : '+act.planned+' min écoulées.'})}catch(e){}
+ }
+ bar.classList.remove('hidden');bar.classList.toggle('over',over);bar.classList.toggle('paused',!!a.paused);
+ const pct=Math.min(100,Math.round(act.ms/target*100));
+ bar.innerHTML=`<div class="tb-main"><div class="tb-time">${mmss(act.ms)}</div><div class="tb-info"><b>${escapeHTML(act.course.subject)} · ${escapeHTML(act.course.title)}</b><span>${a.paused?'En pause':over?'Durée prévue atteinte ('+act.planned+' min) : tu peux terminer ou continuer':'Objectif : '+act.planned+' min · reste '+mmss(Math.max(0,target-act.ms))}</span></div></div><div class="tb-bar"><div style="width:${pct}%"></div></div><div class="tb-actions"><button class="small" onclick="timerPauseToggle()">${a.paused?'Reprendre':'Pause'}</button>${over?'<button class="small" onclick="timerExtend(10)">Encore 10 min</button>':''}<button class="small primary" onclick="timerFinish()">Terminer</button><button class="small" onclick="timerCancel()">Annuler</button></div>`;
+ document.title=(a.paused?'⏸ ':over?'🔔 ':'⏱ ')+mmss(act.ms)+' · Révise';
+}
+setInterval(()=>{if(state.active)renderTimer()},1000);
+
+function render(){if(state.active&&!state.courses.some(c=>c.id===state.active.courseId))state.active=null;renderDashboard();renderSettingsExams();renderCourses();renderExams();renderCourseExamOptions();renderEvents();renderWeek();renderStats();renderArchive();renderSubjectPrio();renderDetente();renderSubjectList();renderTimer();$('#todayLabel').textContent=new Date().toLocaleDateString('fr-BE',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
+fillSettings();render();renderBatchPreview();if(state.importedCount){$('#importStatus').textContent=`Horaire préchargé : ${state.importedCount} événements importés depuis BZ12.ics. Réimporte un fichier récent pour actualiser.`;}
+</script>
+<script>
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
+</script>
+</body></html>
