@@ -10,6 +10,3 @@ Application web installable (PWA), sans serveur : toutes tes données restent da
 ## Récupérer tes données de la version actuelle
 Les données sont liées à l'adresse du site. Dans ton ancienne version : onglet **Mes cours → Exporter mes données** (fichier .json). Dans la nouvelle : **Importer une sauvegarde**.
 Pense à refaire une exportation de temps en temps comme sauvegarde.
-
-## Mettre à jour
-Remplace `index.html` dans le dépôt (Add file → Upload files). L'appli se met à jour au prochain chargement avec Internet.
