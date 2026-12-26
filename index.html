@@ -323,7 +323,8 @@ function dayPlanInfo(date,evs,nowMin){
  fixed.sort((a,b)=>a[0]-b[0]);
  const meals=mealSlots(fixed);
  const busy=fixed.concat(meals.map(m=>[m.start,m.end])).sort((a,b)=>a[0]-b[0]);
- const ws=t?minutes(s.studyStart||'16:30'):minutes(s.studyStartFree||'09:00');
+ /* Jour d'examen : l'épreuve importée de l'agenda ne doit pas repousser les révisions à la fin de journée */
+ const ws=t&&!(mode&&mode.type==='exam')?minutes(s.studyStart||'16:30'):minutes(s.studyStartFree||'09:00');
  let we=minutes(s.studyEnd||'22:30');
  if(mode&&mode.type==='eve')we=Math.min(we,21*60+30);
  const wins=[];
