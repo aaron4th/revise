@@ -139,7 +139,7 @@ dialog{background:var(--panel);border:1px solid var(--line);border-radius:16px;p
 <div class="card span-6"><h2>Mode blocus</h2><p class="muted" style="font-size:13px">Active le mode blocus : les retards sont remis à aujourd’hui, puis ne sont plus affichés ni comptés ; le planning suit seulement les examens. Rien n’est supprimé. Commandes : <code>blocus</code>, <code>blocus fin</code>.</p><button class="small" onclick="resetLateBtn()">Activer le mode blocus</button> <button class="small" onclick="state.settings.blocus=false;save()">Désactiver</button></div>
 <div class="card span-6"><h2>Pauses détente</h2><p class="muted" style="font-size:13px">Activités proposées quand tu as bien travaillé. Commande : <code>pause</code>, <code>détente</code>.</p><div id="detenteList" class="list"></div><form id="detenteForm" class="fields" style="margin-top:12px"><div><label>Activité</label><input name="name" placeholder="Ex. Lecture" required></div><div><label>Durée (min)</label><input name="min" type="number" min="5" max="180" value="20"></div><div class="wide"><button class="small primary" type="submit">Ajouter</button></div></form></div></div>
 </section>
-<div class="footer">Révise · version 9.1 · Tes données restent sur cet appareil. Exporte-les régulièrement depuis Paramètres. · <button type="button" class="linkbtn" onclick="$('#keysDialog').showModal()">Raccourcis clavier</button></div>
+<div class="footer">Révise · version 9.1.1 · Tes données restent sur cet appareil. Exporte-les régulièrement depuis Paramètres. · <button type="button" class="linkbtn" onclick="$('#keysDialog').showModal()">Raccourcis clavier</button></div>
 </main>
 <dialog id="editDialog"><h2>Modifier le chapitre</h2><form id="editForm" class="fields">
 <input type="hidden" name="id">
@@ -669,12 +669,15 @@ function breakAdvice(){
  if(doneToday>0&&nowMin>minutes(s.studyEnd||'22:30'))out.push({kind:'late',title:'Il est tard',text:'Arrête-toi là : le sommeil fait partie de la révision.'});
  return out;
 }
+/* « Les garder » est retenu par chapitre et par examen : la question ne revient que pour un autre examen passé, ou si la date change */
+function keptKey(c){const ex=examOf(c);return ex?ex.id+':'+ex.date:''}
+function dormantToSort(){return state.courses.filter(c=>isDormant(c)&&state.dormantKept[c.id]!==keptKey(c))}
 function archiveDormant(){
- const list=state.courses.filter(isDormant);if(!list.length)return;
+ const list=dormantToSort();if(!list.length)return;
  if(!confirm(`Archiver ${list.length} chapitre(s) liés à des examens passés ? Ils restent récupérables dans « Chapitres archivés ».`))return;
  list.forEach(c=>doArchive(c.id));save();
 }
-function snoozeDormant(){state.dormantSnooze=todayISO();save()}
+function keepDormant(){dormantToSort().forEach(c=>{state.dormantKept[c.id]=keptKey(c)});save()}
 function renderAlerts(){
  const el=$('#alertsBox');if(!el)return;
  const today=todayISO(),items=[];
@@ -697,8 +700,8 @@ function renderAlerts(){
  if(m&&m.type==='eve')items.push(`<div class="notice warn"><b>Veille d’examen</b> : ${m.exams.map(e=>esc(e.title)).join(', ')}. Journée allégée (4 h maximum, arrêt à 21 h 30) : surtout des rappels, et couche-toi tôt.</div>`);
  const mis=agendaMissing().filter(x=>dayDiff(x.ev.date,today)<=60);
  if(mis.length)items.push(`<div class="notice"><b>${plur(mis.length,'examen de ton agenda n’est','examens de ton agenda ne sont')} pas dans « Mes examens »</b> : ${mis.slice(0,3).map(x=>esc(agendaTitle(x.ev.title))+' ('+esc(shortDay(x.ev.date))+')').join(', ')}${mis.length>3?'…':''}. <button class="small" onclick="switchTab('exams')">Voir</button></div>`);
- const dorm=state.courses.filter(isDormant);
- if(dorm.length&&state.dormantSnooze!==today)items.push(`<div class="notice"><b>${dorm.length} chapitre(s) liés à un examen passé</b> ne sont plus planifiés. <button class="small" onclick="archiveDormant()">Les archiver</button><button class="small" onclick="snoozeDormant()">Les garder</button></div>`);
+ const dorm=dormantToSort();
+ if(dorm.length)items.push(`<div class="notice"><b>${dorm.length} chapitre(s) liés à un examen passé</b> ne sont plus planifiés. <button class="small" onclick="archiveDormant()">Les archiver</button><button class="small" onclick="keepDormant()">Les garder</button></div>`);
  state.exams.filter(e=>!examOver(e)&&dayDiff(e.date,today)<=28).sort((a,b)=>a.date.localeCompare(b.date)).forEach(e=>{
   const r=examReadiness(e);if(!r.total||!r.days||r.status==='ok')return;
   items.push(`<div class="notice ${r.status==='bad'?'warn':''}"><b>${esc(e.title)}</b> (J-${r.days}) : ${r.status==='bad'?`charge trop élevée, il manque environ ${fmtH(Math.max(0,r.needCum-r.max))} même à fond.`:!r.deficit?'ça passe, mais presque tout le temps prévu est nécessaire.':`il manque environ ${fmtH(r.deficit)} à ton rythme actuel (≈ ${r.perDay} min de plus par jour).`} <button class="small" onclick="openPlan('${e.id}')">Voir le plan</button></div>`);
@@ -1092,7 +1095,10 @@ function normalizeState(){
  state.courses.forEach(c=>{if(c.exam==='chem')c.exam='exam_chem'});
  if(!Array.isArray(state.results))state.results=[];
  state.results=state.results.filter(r=>r&&r.examId&&r.date).map(r=>({...r,kind:r.kind==='exo'?'exo':'blanc',score:r.score==null||r.score===''||!isFinite(r.score)?null:Number(r.score),failed:Array.isArray(r.failed)?r.failed:[]}));
- for(const k of ['skip','agendaIgnore'])if(!state[k]||typeof state[k]!=='object'||Array.isArray(state[k]))state[k]={};
+ for(const k of ['skip','agendaIgnore','dormantKept'])if(!state[k]||typeof state[k]!=='object'||Array.isArray(state[k]))state[k]={};
+ /* Jusqu'à la 9.1, « Les garder » n'était retenu que pour la journée : on reprend ce choix pour les examens déjà passés ce jour-là */
+ if(state.dormantSnooze){state.courses.forEach(c=>{const ex=examOf(c);if(ex&&ex.date<state.dormantSnooze&&!state.dormantKept[c.id])state.dormantKept[c.id]=keptKey(c)});delete state.dormantSnooze}
+ Object.keys(state.dormantKept).forEach(id=>{if(!state.courses.some(c=>c.id===id))delete state.dormantKept[id]});
  Object.keys(state.skip).forEach(d=>{if(d<todayISO()||!Array.isArray(state.skip[d]))delete state.skip[d]});
 }
 $('#importData').onchange=async e=>{
