@@ -2,8 +2,9 @@
 par aaron4th, à l'aide de l'IA.
 
 Application web installable (PWA), sans serveur : toutes tes données restent dans ton navigateur.
+Clique sur l'adresse : https://aaron4th.github.io/revise/
 
-## Installer sur ton Mac
+## Installer sur ton PC/Mac
 - **Safari** : ouvre l'adresse, menu **Fichier → Ajouter au Dock**.
 - **Chrome / Edge** : icône d'installation dans la barre d'adresse, ou menu **⋮ → Installer Révise**.
 
